@@ -1,7 +1,7 @@
 // ============================================================================
-// Arch Hotel — Arcturus Morningstar on Supabase Service
-// Auth (Username OR Email + SSO Ticket + Ban Enforcement), Rooms, Furni,
-// Realtime Presence/RCON, Messenger, Camera, Wired, and Full Staff Housekeeping!
+// Arch Hotel — Arcturus Morningstar on Supabase Service (100% Live Realtime)
+// Streams postgres_changes across profiles, rooms, room_items, inventory,
+// news, rare_values, bans, wordfilter, support_tickets & emulator_settings!
 // ============================================================================
 
 import { createClient } from '@supabase/supabase-js';
@@ -34,13 +34,15 @@ function makeSsoTicket(username = 'HABBO') {
 class HotelService {
   constructor() {
     this.supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      realtime: { params: { eventsPerSecond: 18 } }
+      realtime: { params: { eventsPerSecond: 24 } }
     });
     this.user = null;
     this.profile = null;
     this.isGuest = false;
     this.roomChannel = null;
     this.globalChannel = null;
+    this.dbSyncChannel = null;
+    this.wordfilterCache = [];
     this.bootTime = BOOT_TS;
     this.local = readLocal();
     if (!this.local.guestInventory) {
@@ -54,6 +56,7 @@ class HotelService {
       ];
     }
     this.listeners = new Set();
+    this.dbListeners = new Set();
   }
 
   subscribe(fn) {
@@ -61,13 +64,31 @@ class HotelService {
     return () => this.listeners.delete(fn);
   }
 
+  // Subscribe to ANY live Postgres table change (profiles, rooms, room_items, news, rare_values, wordfilter, bans, etc.)
+  subscribeDb(fn) {
+    this.dbListeners.add(fn);
+    return () => this.dbListeners.delete(fn);
+  }
+
   notify() {
     for (const fn of this.listeners) fn(this.profile);
+  }
+
+  _emitDb(table, payload) {
+    for (const fn of this.dbListeners) fn(table, payload);
   }
 
   isStaff(prof = this.profile) {
     if (!prof) return false;
     return (prof.rank_id || 0) >= 4 || ['Event Team', 'Moderator', 'Administrator', 'Admin', 'Owner'].includes(prof.rank);
+  }
+
+  hasRoomRights(room, prof = this.profile) {
+    if (!room || !prof) return false;
+    if ((prof.rank_id || 0) >= 5 || ['Moderator', 'Administrator', 'Admin', 'Owner'].includes(prof.rank)) return true;
+    if (room.owner_id && room.owner_id === prof.id) return true;
+    if (String(room.id).startsWith('groom-') && room.owner_name === prof.username) return true;
+    return false;
   }
 
   async init() {
@@ -81,8 +102,54 @@ class HotelService {
       this.user = { id: this.profile.id };
       this.isGuest = true;
     }
+    await this.refreshWordfilter();
     this.joinGlobalChannel();
+    this.startRealtimeDbSync();
     return this.profile;
+  }
+
+  startRealtimeDbSync() {
+    if (this.dbSyncChannel) return;
+    const ch = this.supabase.channel('hotel:postgres-live');
+
+    const tables = [
+      'profiles', 'rooms', 'room_items', 'inventory',
+      'news', 'rare_values', 'bans', 'support_tickets',
+      'wired_rules', 'emulator_settings', 'wordfilter', 'camera_photos', 'messenger_messages', 'friendships'
+    ];
+
+    for (const tbl of tables) {
+      ch.on('postgres_changes', { event: '*', schema: 'public', table: tbl }, (payload) => {
+        // Automatically mirror live Housekeeping edits to our own profile in real time!
+        if (tbl === 'profiles' && this.profile && !this.isGuest && payload.new?.id === this.profile.id) {
+          this.profile = { ...this.profile, ...payload.new };
+          this.notify();
+        }
+        if (tbl === 'wordfilter') {
+          this.refreshWordfilter();
+        }
+        this._emitDb(tbl, payload);
+      });
+    }
+
+    ch.subscribe();
+    this.dbSyncChannel = ch;
+  }
+
+  async refreshWordfilter() {
+    const { data } = await this.supabase.from('wordfilter').select('*').order('created_at', { ascending: false });
+    this.wordfilterCache = data || [];
+    return this.wordfilterCache;
+  }
+
+  applyWordfilter(text) {
+    let out = text;
+    for (const row of this.wordfilterCache) {
+      if (!row.word) continue;
+      const esc = row.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      out = out.replace(new RegExp(esc, 'gi'), row.replacement || 'bobba');
+    }
+    return out;
   }
 
   joinGlobalChannel(onHotelAlert, onModAction) {
@@ -120,7 +187,7 @@ class HotelService {
   }
 
   // ==========================================================================
-  // AUTH (Supports Login with Habbo Username OR Email + Ban Check + SSO Ticket)
+  // AUTH
   // ==========================================================================
   async register({ username, email, password, figure = DEFAULT_FIGURE, gender = 'M' }) {
     const cleanName = username.trim();
@@ -138,7 +205,7 @@ class HotelService {
       id: data.user.id,
       username: cleanName,
       email: cleanEmail,
-      motto: 'New citizen at Arch Hotel V7!',
+      motto: 'New citizen at Arch Hotel V7',
       figure,
       gender,
       credits: 15000,
@@ -173,7 +240,6 @@ class HotelService {
 
   async login(identifier, password) {
     let email = identifier.trim();
-    // Allow logging in directly with Habbo Username (e.g. "Admin") OR Email!
     if (!email.includes('@')) {
       if (email.toLowerCase() === 'admin') {
         email = 'admin@archhotel.my';
@@ -183,11 +249,8 @@ class HotelService {
           .select('email, username')
           .ilike('username', email)
           .maybeSingle();
-        if (lookup?.email) {
-          email = lookup.email;
-        } else {
-          throw new Error(`Username "${identifier}" not found. Sign in with your email or register first.`);
-        }
+        if (lookup?.email) email = lookup.email;
+        else throw new Error(`Username "${identifier}" not found.`);
       }
     }
 
@@ -197,7 +260,6 @@ class HotelService {
     this.isGuest = false;
     await this.fetchOrCreateProfile();
 
-    // Arcturus Ban Check
     const { data: activeBan } = await this.supabase
       .from('bans')
       .select('*')
@@ -208,7 +270,7 @@ class HotelService {
       await this.supabase.auth.signOut();
       this.user = null;
       this.profile = null;
-      throw new Error(`Account Banned by ${activeBan.staff_name}: "${activeBan.ban_reason}" (Expires ${new Date(activeBan.ban_expire).toLocaleDateString()})`);
+      throw new Error(`Account Banned by ${activeBan.staff_name}: "${activeBan.ban_reason}"`);
     }
 
     const sso = makeSsoTicket(this.profile?.username || 'USER');
@@ -223,7 +285,7 @@ class HotelService {
     const guest = {
       id: this.local.guestProfile?.id || ('guest-' + Math.random().toString(36).slice(2, 10)),
       username: name,
-      motto: 'Chilling in Arch Hotel V7 ✌️',
+      motto: 'Exploring Arch Hotel V7',
       figure: this.local.guestProfile?.figure || preset.figure,
       gender: this.local.guestProfile?.gender || preset.gender,
       credits: this.local.guestProfile?.credits ?? 25000,
@@ -278,7 +340,7 @@ class HotelService {
       id: this.user.id,
       username: (this.user.email || 'Habbo').split('@')[0],
       email: this.user.email,
-      motto: 'Welcome to Arch Hotel V7!',
+      motto: 'Welcome to Arch Hotel V7',
       figure: DEFAULT_FIGURE,
       gender: 'M',
       credits: 15000,
@@ -308,6 +370,18 @@ class HotelService {
       this.local.guestProfile = this.profile;
       writeLocal(this.local);
     }
+    // Also broadcast live avatar changes to current room immediately!
+    if (patch.figure || patch.motto !== undefined || patch.equipped_badges || patch.rank) {
+      this.broadcastRoom('avatar', {
+        id: this.profile.id,
+        patch: {
+          figure: this.profile.figure,
+          motto: this.profile.motto,
+          badges: this.profile.equipped_badges,
+          rank: this.profile.rank
+        }
+      });
+    }
     this.notify();
     return this.profile;
   }
@@ -329,7 +403,7 @@ class HotelService {
   async upgradeSuperVIP() {
     if (!this.profile) throw new Error('Sign in to upgrade.');
     const cost = 100;
-    if ((this.profile.diamonds || 0) < cost) throw new Error('Need 100 Diamonds for Super VIP!');
+    if ((this.profile.diamonds || 0) < cost) throw new Error('Need 100 Diamonds for Super VIP.');
     const badges = Array.from(new Set([...(this.profile.badges || []), 'Z64', 'VIP', 'HC2']));
     const equipped = Array.from(new Set(['Z64', ...(this.profile.equipped_badges || [])])).slice(0, 4);
     const nextRankId = Math.max(this.profile.rank_id || 2, 3);
@@ -342,6 +416,19 @@ class HotelService {
       badges,
       equipped_badges: equipped
     });
+  }
+
+  // Redeem Habbo Credit Exchange Furniture (e.g. CF_50_goldbar -> +500 Credits!)
+  async redeemExchangeFurni(roomId, item, creditAmount = 500) {
+    if (!this.isGuest && !String(item.id).startsWith('lri-')) {
+      const { error } = await this.supabase.from('room_items').delete().eq('id', item.id);
+      if (error) throw error;
+    } else if (this.local.guestRoomItems?.[roomId]) {
+      this.local.guestRoomItems[roomId] = this.local.guestRoomItems[roomId].filter(x => x.id !== item.id);
+      writeLocal(this.local);
+    }
+    this.broadcastRoom('furni', { action: 'remove', itemId: item.id });
+    await this.updateProfile({ credits: (this.profile.credits || 0) + creditAmount });
   }
 
   // ==========================================================================
@@ -438,6 +525,8 @@ class HotelService {
       floor_color: floorColor,
       floor_alt_color: floorColor,
       wall_color: wallColor,
+      allow_walkthrough: false,
+      room_state: 'open',
       is_public: false,
       likes: 1
     };
@@ -460,6 +549,7 @@ class HotelService {
       if (r) Object.assign(r, patch);
       writeLocal(this.local);
     }
+    this.broadcastRoom('room_style', patch);
   }
 
   async likeRoom(room) {
@@ -488,14 +578,14 @@ class HotelService {
   }
 
   async buyCatalogItem(furniDef, qty = 1) {
-    if (!this.profile) throw new Error('Check in first!');
+    if (!this.profile) throw new Error('Check in first.');
     const totalCr = (furniDef.credits || 0) * qty;
     const totalDk = (furniDef.duckets || 0) * qty;
     const totalDm = (furniDef.diamonds || 0) * qty;
 
     if ((this.profile.credits || 0) < totalCr) throw new Error(`Not enough Credits (need ${totalCr.toLocaleString()}c).`);
     if ((this.profile.duckets || 0) < totalDk) throw new Error(`Not enough Duckets (need ${totalDk.toLocaleString()}).`);
-    if ((this.profile.diamonds || 0) < totalDm) throw new Error(`Not enough Diamonds (need ${totalDm}💎).`);
+    if ((this.profile.diamonds || 0) < totalDm) throw new Error(`Not enough Diamonds (need ${totalDm}).`);
 
     await this.updateProfile({
       credits: this.profile.credits - totalCr,
@@ -588,8 +678,9 @@ class HotelService {
     return (data || []).reverse();
   }
 
-  async sendRoomChat(roomId, message, chatType = 'talk') {
+  async sendRoomChat(roomId, rawMessage, chatType = 'talk') {
     if (this.isMuted()) throw new Error('You are currently muted by a Hotel Moderator.');
+    const message = this.applyWordfilter(rawMessage);
     const payload = {
       room_id: roomId,
       user_id: this.isGuest ? null : this.profile.id,
@@ -648,7 +739,8 @@ class HotelService {
       .on('broadcast', { event: 'move' }, ({ payload }) => handlers.onMove?.(payload))
       .on('broadcast', { event: 'chat' }, ({ payload }) => handlers.onChat?.(payload))
       .on('broadcast', { event: 'furni' }, ({ payload }) => handlers.onFurni?.(payload))
-      .on('broadcast', { event: 'avatar' }, ({ payload }) => handlers.onAvatar?.(payload));
+      .on('broadcast', { event: 'avatar' }, ({ payload }) => handlers.onAvatar?.(payload))
+      .on('broadcast', { event: 'room_style' }, ({ payload }) => handlers.onRoomStyle?.(payload));
 
     ch.subscribe(async (status) => {
       if (status === 'SUBSCRIBED') await ch.track(initialPresence);
@@ -665,7 +757,7 @@ class HotelService {
   }
 
   // ==========================================================================
-  // HABBO MESSENGER CONSOLE
+  // MESSENGER CONSOLE
   // ==========================================================================
   async searchHabbos(query) {
     const q = query.trim();
@@ -697,8 +789,8 @@ class HotelService {
   }
 
   async requestFriend(targetId) {
-    if (this.isGuest) throw new Error('Sign into a registered account to add permanent friends!');
-    if (targetId === this.profile.id) throw new Error('Cannot add yourself!');
+    if (this.isGuest) throw new Error('Sign into a registered account to add permanent friends.');
+    if (targetId === this.profile.id) throw new Error('Cannot add yourself.');
     const { error } = await this.supabase.from('friendships').insert({
       user_one_id: this.profile.id,
       user_two_id: targetId,
@@ -724,10 +816,11 @@ class HotelService {
   }
 
   async sendDirectMessage(friendId, message) {
-    if (this.isGuest) throw new Error('Sign into an account to send Console DMs!');
+    if (this.isGuest) throw new Error('Sign into an account to send Console DMs.');
+    const clean = this.applyWordfilter(message);
     const { data, error } = await this.supabase
       .from('messenger_messages')
-      .insert({ sender_id: this.profile.id, receiver_id: friendId, message })
+      .insert({ sender_id: this.profile.id, receiver_id: friendId, message: clean })
       .select()
       .single();
     if (error) throw error;
@@ -735,7 +828,7 @@ class HotelService {
   }
 
   // ==========================================================================
-  // STAFF MODERATION & HOUSEKEEPING ADMIN SUITE (AtomHK / Cosmic HK)
+  // STAFF MODERATION & HOUSEKEEPING ADMIN API
   // ==========================================================================
   async logStaffCommand(command, params = '', succes = 'yes') {
     if (this.isGuest || !this.profile) return;
@@ -751,9 +844,7 @@ class HotelService {
   async modMuteUser(username, minutes = 10) {
     const until = new Date(Date.now() + minutes * 60000).toISOString();
     const { data: target } = await this.supabase.from('profiles').select('id, username').ilike('username', username).maybeSingle();
-    if (target) {
-      await this.supabase.from('profiles').update({ muted_until: until }).eq('id', target.id);
-    }
+    if (target) await this.supabase.from('profiles').update({ muted_until: until }).eq('id', target.id);
     this.broadcastModAction({ type: 'mute', targetUsername: username, minutes, staff: this.profile?.username });
     await this.logStaffCommand(':mute', `${username} ${minutes}m`);
   }
@@ -766,7 +857,7 @@ class HotelService {
   async modGiveCurrency(username, currency, amount) {
     const col = currency === 'diamonds' ? 'diamonds' : currency === 'duckets' ? 'duckets' : 'credits';
     const { data: target } = await this.supabase.from('profiles').select('*').ilike('username', username).maybeSingle();
-    if (!target) throw new Error(`User "${username}" not found in database.`);
+    if (!target) throw new Error(`User "${username}" not found.`);
     const nextVal = Math.max(0, (target[col] || 0) + amount);
     await this.supabase.from('profiles').update({ [col]: nextVal }).eq('id', target.id);
     if (target.id === this.profile?.id) await this.updateProfile({ [col]: nextVal });
@@ -778,7 +869,7 @@ class HotelService {
   async modGiveBadge(username, badgeCode) {
     const cleanCode = badgeCode.toUpperCase().trim();
     const { data: target } = await this.supabase.from('profiles').select('*').ilike('username', username).maybeSingle();
-    if (!target) throw new Error(`User "${username}" not found in database.`);
+    if (!target) throw new Error(`User "${username}" not found.`);
     const badges = Array.from(new Set([...(target.badges || []), cleanCode]));
     await this.supabase.from('profiles').update({ badges }).eq('id', target.id);
     if (target.id === this.profile?.id) await this.updateProfile({ badges });
@@ -787,12 +878,13 @@ class HotelService {
   }
 
   async hkGetDashboardStats() {
-    const [uRes, rRes, iRes, bRes, tRes] = await Promise.all([
+    const [uRes, rRes, iRes, bRes, tRes, cRes] = await Promise.all([
       this.supabase.from('profiles').select('id', { count: 'exact', head: true }),
       this.supabase.from('rooms').select('id', { count: 'exact', head: true }),
       this.supabase.from('room_items').select('id', { count: 'exact', head: true }),
       this.supabase.from('bans').select('id', { count: 'exact', head: true }),
-      this.supabase.from('support_tickets').select('id', { count: 'exact', head: true }).eq('status', 'open')
+      this.supabase.from('support_tickets').select('id', { count: 'exact', head: true }).eq('status', 'open'),
+      this.supabase.from('chat_messages').select('id', { count: 'exact', head: true })
     ]);
     return {
       users: uRes.count || 0,
@@ -800,12 +892,13 @@ class HotelService {
       furni: iRes.count || 0,
       bans: bRes.count || 0,
       openTickets: tRes.count || 0,
+      chats: cRes.count || 0,
       uptimeMinutes: Math.max(1, Math.floor((Date.now() - this.bootTime) / 60000))
     };
   }
 
   async hkGetUsers(search = '') {
-    let q = this.supabase.from('profiles').select('*').order('rank_id', { ascending: false }).limit(50);
+    let q = this.supabase.from('profiles').select('*').order('rank_id', { ascending: false }).limit(60);
     if (search.trim()) q = q.ilike('username', `%${search.trim()}%`);
     const { data } = await q;
     return data || [];
@@ -896,8 +989,32 @@ class HotelService {
   }
 
   async hkGetCommandLogs() {
-    const { data } = await this.supabase.from('commandlogs').select('*').order('created_at', { ascending: false }).limit(60);
+    const { data } = await this.supabase.from('commandlogs').select('*').order('created_at', { ascending: false }).limit(80);
     return data || [];
+  }
+
+  async hkGetChatlogs() {
+    const { data } = await this.supabase.from('chat_messages').select('*').order('created_at', { ascending: false }).limit(80);
+    return data || [];
+  }
+
+  async hkGetWordfilter() {
+    return this.refreshWordfilter();
+  }
+
+  async hkAddWordfilter(word, replacement = 'bobba') {
+    const { error } = await this.supabase.from('wordfilter').upsert({
+      word: word.trim().toLowerCase(),
+      replacement: replacement.trim() || 'bobba',
+      added_by: this.profile?.username || 'Admin'
+    }, { onConflict: 'word' });
+    if (error) throw error;
+    await this.refreshWordfilter();
+  }
+
+  async hkDeleteWordfilter(id) {
+    await this.supabase.from('wordfilter').delete().eq('id', id);
+    await this.refreshWordfilter();
   }
 
   async hkGetEmulatorSettings() {

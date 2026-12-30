@@ -139,12 +139,12 @@ export function serializeFigure(map) {
 // VERIFIED HABBO FURNITURE CATALOGUE (100% 200-OK HabboAssets Classnames)
 // ============================================================================
 export const CATALOG_CATEGORIES = [
-  { id: 'frontpage', name: 'Front Page', icon: '🏨', desc: 'Official Peace / Arch V7 Catalogue running on Arcturus Morningstar.' },
-  { id: 'rares', name: 'Classic Rares', icon: '👑', desc: 'Iconic Habbo Rares — Thrones, Dragon Lamps, Petal Patches, Parasols & Fountains.' },
-  { id: 'ltd', name: 'Diamond & LTDs', icon: '💎', desc: 'Ultra-rare LTDs, Credit Exchange Gold Bars & Award Trophies.' },
-  { id: 'club', name: 'Habbo Club & Beds', icon: '🛋️', desc: 'HC Club Sofas, Majestics, Polyfon Seating & Double Beds.' },
-  { id: 'casino', name: 'Casino & Trade', icon: '🎲', desc: 'Holo-Dice, Mode/Polyfon Booth Bars, Side Tables & Russian Samovars.' },
-  { id: 'decor', name: 'Pillars & Plants', icon: '🌴', desc: 'Roman Doric Pillars, Area Bookcases & Pineapple Plants.' }
+  { id: 'frontpage', name: 'Front Page', iconId: 1, desc: 'Official Peace / Arch V7 Catalogue running on Arcturus Morningstar.' },
+  { id: 'rares', name: 'Classic Rares', iconId: 9, desc: 'Iconic Habbo Rares — Thrones, Dragon Lamps, Petal Patches, Parasols & Fountains.' },
+  { id: 'ltd', name: 'Diamond & LTDs', iconId: 58, desc: 'Ultra-rare LTDs, Credit Exchange Gold Bars & Award Trophies.' },
+  { id: 'club', name: 'Habbo Club & Beds', iconId: 14, desc: 'HC Club Sofas, Majestics, Polyfon Seating & Double Beds.' },
+  { id: 'casino', name: 'Casino & Trade', iconId: 23, desc: 'Holo-Dice, Mode/Polyfon Booth Bars, Side Tables & Russian Samovars.' },
+  { id: 'decor', name: 'Pillars & Plants', iconId: 37, desc: 'Roman Doric Pillars, Area Bookcases & Pineapple Plants.' }
 ];
 
 export const FURNI_CATALOG = [
@@ -324,10 +324,10 @@ export const HOTEL_COMMANDS = [
 ];
 
 export const STAFF_DIRECTORY = [
-  { username: 'Admin', role: 'Hotel Founder & System Architect', group: 'Management', online: true, motto: 'Hotel Founder & Arcturus Morningstar Administrator ⚡', figure: 'hr-831-34.hd-180-1.ch-3059-78.lg-285-62.sh-305-78.ha-1015-78.ea-1401-78', badges: ['ADM', 'Z64', 'HC2', 'VIP'] },
+  { username: 'Admin', role: 'Hotel Founder & System Architect', group: 'Management', online: true, motto: 'Hotel Founder & Arcturus Morningstar Administrator', figure: 'hr-831-34.hd-180-1.ch-3059-78.lg-285-62.sh-305-78.ha-1015-78.ea-1401-78', badges: ['ADM', 'Z64', 'HC2', 'VIP'] },
   { username: 'Frank', role: 'Hotel Manager', group: 'Management', online: true, motto: 'Welcome to the Lounge — behave & have fun!', figure: 'hr-100-61.hd-180-1.ch-255-110.lg-285-62.sh-305-62', badges: ['ADM', 'HC1'] },
   { username: 'Maya', role: 'Community & Events Lead', group: 'Administration', online: true, motto: 'Hosting OOTW & SOTW every weekend!', figure: 'hr-830-40.hd-600-1.ch-665-72.lg-700-64.sh-735-72.ha-1013-64', badges: ['MOD', 'FAN', 'VIP'] },
-  { username: 'Zack', role: 'Head Economy & Rare Values', group: 'Moderation', online: true, motto: 'Tracking Throne & Dino Egg values in Trade City 📈', figure: 'hr-828-34.hd-180-2.ch-3030-92.lg-280-62.sh-3016-64.ea-1404-62', badges: ['MOD', 'Z64'] }
+  { username: 'Zack', role: 'Head Economy & Rare Values', group: 'Moderation', online: true, motto: 'Tracking Throne & Dino Egg values in Trade City', figure: 'hr-828-34.hd-180-2.ch-3030-92.lg-280-62.sh-3016-64.ea-1404-62', badges: ['MOD', 'Z64'] }
 ];
 
 export const ROOM_BOTS = {

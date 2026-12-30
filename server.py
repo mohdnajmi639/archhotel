@@ -146,6 +146,9 @@ class MorningstarRequestHandler(http.server.SimpleHTTPRequestHandler):
             candidates.append(f"https://images.habbo.com/c_images/hof_furni/icons/{icon_cls}_icon.png")
             candidates.append(f"https://www.habboassets.com/imaging/furniture/{enc_cls}.png?size=32")
             candidates.append(f"https://www.habboassets.com/imaging/furniture/{enc_cls}.png")
+        elif kind == "caticon":
+            icon_id = "".join(ch for ch in param("id", "1") if ch.isdigit()) or "1"
+            candidates.append(f"https://images.habbo.com/c_images/catalogue/icon_{icon_id}.png")
         elif kind == "badge":
             code = "".join(ch for ch in param("code", "ADM") if ch.isalnum() or ch == "_")
             candidates.append(f"https://images.habbo.com/c_images/album1584/{code}.gif")
@@ -190,6 +193,8 @@ if __name__ == "__main__":
     socketserver.TCPServer.allow_reuse_address = True
     print("===================================================================")
     print("  ARCTURUS MORNINGSTAR 3.8.0-NITRO — EMULATOR & NITRO WEB SERVER")
+    print("                       Powered By ClockDev @2026                     ")
+    print("===================================================================")
     print(f"  Hotel Client & CMS : http://localhost:{port}")
     print(f"  Staff Housekeeping : http://localhost:{port}/#hk")
     print("  Staff Login        : Admin  (or admin@archhotel.my) / ArchStaff2026!")

@@ -1,100 +1,95 @@
 /* ==========================================================================
-   Nitro HTML5 — Authentic Habbo R63B / Illumina Dual-Skin Stylesheet
-   Default: Classic Habbo R63B Teal/Warm-Grey Chrome (with Dark Illumina mode)
+   Nitro-React FlashUI (Authentic Habbo R63B / Classic Nitro Interface)
+   Zero AI gradients/emojis — Authentic 1px pixel borders, sunken slots & bevels
    ========================================================================== */
 
 .pixelated,
-.nitro-root img {
+.nitro-root img,
+.nitro-root svg {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
 
 .nitro-root {
-  /* Default: Authentic Habbo R63B / Nitro Window Palette! */
-  --il-win-bg: #e3e2da;
-  --il-win-panel: #ecebe4;
-  --il-win-card: #ffffff;
-  --il-win-border: #000000;
-  --il-win-inner: rgba(255, 255, 255, 0.85);
-  --il-head-bg: linear-gradient(180deg, #3b82a6 0%, #27607d 100%);
-  --il-text: #1b1e21;
-  --il-muted: #57606a;
-  --il-input-bg: #ffffff;
-  --il-input-border: #8e969e;
+  --hb-win-bg: #e9e7df;
+  --hb-win-sub: #dcd9ce;
+  --hb-win-sunken: #cfccc0;
+  --hb-win-card: #f6f5f0;
+  --hb-header: #367897;
+  --hb-header-top: #5ca2c2;
+  --hb-header-bot: #245770;
+  --hb-text: #1a1c1e;
+  --hb-muted: #5b6166;
+  --hb-border: #000000;
   position: fixed;
   inset: 0;
   background: #000000;
-  color: var(--il-text);
-  font-family: "Ubuntu", "Inter", sans-serif;
+  color: var(--hb-text);
+  font-family: "Ubuntu", "Trebuchet MS", Tahoma, sans-serif;
+  font-size: 12px;
   user-select: none;
   overflow: hidden;
   z-index: 10;
 }
 
 .nitro-root.illumina-dark {
-  --il-win-bg: #1e2229;
-  --il-win-panel: #272c35;
-  --il-win-card: #16191f;
-  --il-win-border: #000000;
-  --il-win-inner: rgba(255, 255, 255, 0.1);
-  --il-head-bg: linear-gradient(180deg, #2b6796 0%, #1d496b 100%);
-  --il-text: #eef2f7;
-  --il-muted: #9aa6b5;
-  --il-input-bg: #12151a;
-  --il-input-border: #3a4250;
+  --hb-win-bg: #202329;
+  --hb-win-sub: #181b20;
+  --hb-win-sunken: #131519;
+  --hb-win-card: #282c34;
+  --hb-header: #26597a;
+  --hb-header-top: #3e7ca3;
+  --hb-header-bot: #193e57;
+  --hb-text: #eceff4;
+  --hb-muted: #9aa3ad;
 }
 
 /* ---------------- NITRO SPLASH LOADER ---------------- */
 .nitro-splash {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 38%, #152b44 0%, #05070b 74%);
+  background: #0e151f;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   z-index: 200;
 }
 .nitro-logo-box {
-  background: linear-gradient(180deg, #ffe054 0%, #e58817 100%);
-  border: 3px solid #000;
-  box-shadow: inset 0 3px 0 rgba(255,255,255,0.6), 0 6px 0 rgba(0,0,0,0.65);
-  border-radius: 8px;
-  padding: 12px 26px;
-  font-weight: 900;
-  font-size: 30px;
-  color: #16181c;
+  background: #f5b822;
+  border: 2px solid #000;
+  box-shadow: inset 0 2px 0 #fff099, inset 0 -2px 0 #b87c09, 0 4px 0 #000;
+  padding: 10px 22px;
+  font-weight: 800;
+  font-size: 26px;
+  color: #141414;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
 }
 .nitro-bar-shell {
-  width: 320px;
-  height: 24px;
-  background: #0b0f16;
+  width: 300px;
+  height: 22px;
+  background: #070a0f;
   border: 2px solid #ffffff;
-  outline: 2px solid #000000;
-  border-radius: 4px;
-  padding: 3px;
+  outline: 1px solid #000000;
+  padding: 2px;
 }
 .nitro-bar-fill {
   height: 100%;
-  background: linear-gradient(180deg, #74ccff 0%, #1d75ba 100%);
-  border-radius: 2px;
-  transition: width 0.16s ease;
+  background: #2f89bd;
+  box-shadow: inset 0 2px 0 #70c1f0;
+  transition: width 0.14s linear;
 }
 
 /* ---------------- HOTEL VIEW (RECEPTION) ---------------- */
 .nitro-hotelview {
   position: absolute;
-  inset: 0 0 52px 0;
-  background:
-    radial-gradient(circle at 80% 22%, rgba(255, 232, 148, 0.35) 0%, transparent 34%),
-    linear-gradient(180deg, #164e78 0%, #2a82bd 58%, #68bde8 74%, #3c7a34 74.3%, #285922 100%);
+  inset: 0 0 51px 0;
+  background: linear-gradient(180deg, #124973 0%, #2b80b8 62%, #6abce6 76%, #3f7d36 76.2%, #2c5e25 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px;
+  padding: 24px;
   z-index: 16;
   overflow: auto;
 }
@@ -102,16 +97,16 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 25.7%;
-  height: 130px;
-  opacity: 0.32;
+  bottom: 23.8%;
+  height: 120px;
+  opacity: 0.34;
   background-image:
-    linear-gradient(to top, #0c2b45 0 70%, transparent 70%),
-    linear-gradient(to top, #0c2b45 0 95%, transparent 95%),
-    linear-gradient(to top, #0c2b45 0 52%, transparent 52%),
-    linear-gradient(to top, #0c2b45 0 84%, transparent 84%);
-  background-size: 130px 100%, 95px 100%, 150px 100%, 110px 100%;
-  background-position: 0 100%, 130px 100%, 225px 100%, 375px 100%;
+    linear-gradient(to top, #0a263d 0 72%, transparent 72%),
+    linear-gradient(to top, #0a263d 0 96%, transparent 96%),
+    linear-gradient(to top, #0a263d 0 54%, transparent 54%),
+    linear-gradient(to top, #0a263d 0 85%, transparent 85%);
+  background-size: 124px 100%, 90px 100%, 144px 100%, 108px 100%;
+  background-position: 0 100%, 124px 100%, 214px 100%, 358px 100%;
   background-repeat: repeat-x;
   pointer-events: none;
 }
@@ -119,53 +114,54 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 980px;
+  max-width: 940px;
   display: grid;
-  grid-template-columns: 285px 1fr;
-  gap: 20px;
+  grid-template-columns: 270px 1fr;
+  gap: 18px;
   align-items: center;
 }
 .hv-drapery {
-  background: rgba(20, 27, 38, 0.92);
+  background: #212429;
   border: 2px solid #000;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 10px 28px rgba(0,0,0,0.55);
-  border-radius: 9px;
-  padding: 18px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 6px 0 rgba(0,0,0,0.45);
+  border-radius: 6px;
+  padding: 16px;
   text-align: center;
   color: #fff;
 }
 .hv-stage {
-  width: 130px;
-  height: 144px;
+  width: 122px;
+  height: 138px;
   margin: 0 auto 10px;
-  background: radial-gradient(circle at 50% 72%, rgba(105, 204, 255, 0.4), rgba(0,0,0,0.4) 70%);
-  border: 2px solid #406285;
-  border-radius: 10px;
+  background: #17344f;
+  border: 2px solid #000;
+  box-shadow: inset 0 2px 0 #316491;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.hv-promos { display: grid; gap: 14px; }
+.hv-promos { display: grid; gap: 12px; }
 .hv-promo-card {
-  background: rgba(242, 240, 233, 0.96);
+  background: #e9e7df;
   border: 2px solid #000;
-  box-shadow: inset 0 2px 0 #fff, 0 8px 20px rgba(0,0,0,0.45);
-  border-radius: 9px;
-  padding: 16px 20px;
-  color: #1b2026;
+  box-shadow: inset 0 2px 0 #ffffff, 0 5px 0 rgba(0,0,0,0.38);
+  border-radius: 6px;
+  padding: 15px 18px;
+  color: #1a1c1e;
 }
 
 /* ---------------- PIXI STAGE & RISING HABBO CHAT BUBBLES ---------------- */
 .nitro-stage {
   position: absolute;
-  inset: 0 0 52px 0;
+  inset: 0 0 51px 0;
   overflow: hidden;
   background: #000000;
 }
 
 .bubble-layer {
   position: absolute;
-  inset: 0 0 52px 0;
+  inset: 0 0 51px 0;
   pointer-events: none;
   overflow: hidden;
   z-index: 22;
@@ -175,15 +171,15 @@
   transform: translate(-50%, 0);
   display: inline-flex;
   align-items: center;
-  max-width: 390px;
-  min-height: 27px;
-  border: 1px solid #000;
-  border-radius: 6px;
+  max-width: 380px;
+  min-height: 26px;
+  border: 1px solid #000000;
+  border-radius: 5px;
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
   font-size: 12px;
-  line-height: 1.25;
+  line-height: 1.2;
   overflow: hidden;
-  transition: top 0.2s ease-out;
+  transition: top 0.18s linear;
   white-space: normal;
   word-break: break-word;
 }
@@ -192,9 +188,9 @@
   align-items: center;
   justify-content: center;
   width: 28px;
-  min-height: 27px;
+  min-height: 26px;
   align-self: stretch;
-  border-right: 1px solid rgba(0,0,0,0.22);
+  border-right: 1px solid rgba(0,0,0,0.25);
   flex-shrink: 0;
 }
 .habbo-bubble-strip img {
@@ -203,91 +199,136 @@
   object-fit: none;
   object-position: center -4px;
 }
-.habbo-bubble-content { padding: 4px 10px 4px 8px; }
+.habbo-bubble-content { padding: 4px 9px 4px 7px; }
 .habbo-bubble.shout .habbo-bubble-content { font-weight: 800; }
-.habbo-bubble.whisper { opacity: 0.86; font-style: italic; }
+.habbo-bubble.whisper { opacity: 0.88; font-style: italic; }
 
-/* ---------------- LEFT VERTICAL HABBO R63B SIDEBAR ---------------- */
-.left-room-rail {
+/* ---------------- TOP-RIGHT CLASSIC FLASH-UI PURSE ---------------- */
+.flash-purse {
   position: absolute;
-  left: 10px;
-  bottom: 64px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  z-index: 33;
-}
-.rail-box {
-  background: rgba(28, 28, 26, 0.92);
-  border: 1px solid #000;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
-  border-radius: 6px;
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-/* ---------------- TOP-RIGHT HABBO PURSE ---------------- */
-.illumina-purse {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  z-index: 35;
-}
-.purse-bar {
-  background: rgba(28, 28, 26, 0.94);
+  top: 8px;
+  right: 10px;
+  width: 196px;
+  background: rgba(27, 27, 25, 0.94);
   border: 2px solid #000;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 12px rgba(0,0,0,0.55);
-  border-radius: 7px;
-  padding: 5px 11px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 35;
+  color: #fff;
+}
+.purse-top-actions {
+  display: flex;
+  background: #121210;
+  border-bottom: 1px solid #33322e;
+  padding: 4px 6px;
+  justify-content: space-between;
+  gap: 3px;
+}
+.purse-mini-btn {
+  border: 1px solid #000;
+  background: #383833;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+  color: #e8e8e3;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 3px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.purse-mini-btn:hover { background: #4a4a44; }
+.purse-mini-btn.hk-red { background: #a82424; color: #fff; }
+.purse-mini-btn.web-gold { background: #b87e14; color: #fff; }
+
+.purse-rows {
+  padding: 5px 8px;
+  display: grid;
+  gap: 3px;
+}
+.purse-row {
   display: flex;
   align-items: center;
-  gap: 11px;
-  color: #fff;
+  justify-content: space-between;
+  background: #141412;
+  border: 1px solid #2e2e2a;
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.purse-val-cr { color: #ffd84d; }
+.purse-val-dk { color: #dfa6ff; }
+.purse-val-dm { color: #6ee7ff; }
+.purse-club-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1d3f54;
+  border-top: 1px solid #3c7294;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #d6f0ff;
+}
+
+/* ---------------- BOTTOM-LEFT COLLAPSIBLE FLASH-UI ROOM DRAWER ---------------- */
+.flash-room-drawer {
+  position: absolute;
+  left: 0;
+  bottom: 62px;
+  display: flex;
+  align-items: stretch;
+  z-index: 33;
+}
+.room-drawer-body {
+  background: rgba(27, 27, 25, 0.93);
+  border: 2px solid #000;
+  border-left: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+  padding: 8px 10px;
+  color: #f0efe9;
+  width: 205px;
+}
+.room-drawer-body h4 {
+  margin: 0 0 2px;
   font-size: 12px;
   font-weight: 800;
-}
-.currency-tag { display: inline-flex; align-items: center; gap: 5px; }
-.coin-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #000; display: inline-block; }
-.coin-cr { background: radial-gradient(circle at 35% 35%, #fff29c, #e09e12); }
-.coin-dk { background: radial-gradient(circle at 35% 35%, #f3a6ff, #9829cc); }
-.coin-dm { background: radial-gradient(circle at 35% 35%, #b8faff, #14a5d4); border-radius: 2px; transform: rotate(45deg); width: 10px; height: 10px; }
-
-/* ---------------- TOP-LEFT ROOM PILL & PLACEMENT BANNER ---------------- */
-.room-overlay-pill {
-  position: absolute;
-  top: 10px;
-  left: 12px;
-  background: rgba(28, 28, 26, 0.92);
-  border: 2px solid #000;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 4px 12px rgba(0,0,0,0.55);
-  border-radius: 7px;
-  padding: 7px 12px;
   color: #fff;
-  z-index: 32;
-  max-width: 295px;
 }
-.room-overlay-pill h4 { margin: 0; font-size: 13px; font-weight: 800; color: #ffe05c; }
-.room-overlay-pill small { color: #b7c2cf; font-size: 11px; }
+.room-drawer-body .owner-line {
+  font-size: 11px;
+  color: #a8adb3;
+  margin-bottom: 7px;
+}
+.room-drawer-handle {
+  width: 18px;
+  background: #2b2b27;
+  border: 2px solid #000;
+  border-left: 1px solid #44433d;
+  border-radius: 0 5px 5px 0;
+  color: #d9d8d0;
+  font-weight: 900;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .mode-banner {
   position: absolute;
-  top: 12px;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  background: #1d753b;
+  background: #206b34;
   border: 2px solid #000;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 14px rgba(0,0,0,0.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
   color: #fff;
-  padding: 6px 16px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
   z-index: 40;
   display: flex;
   align-items: center;
@@ -297,34 +338,34 @@
 /* ---------------- BOTTOM-RIGHT HABBO INFOSTAND ---------------- */
 .infostand {
   position: absolute;
-  right: 12px;
-  bottom: 62px;
-  width: 242px;
-  background: rgba(28, 28, 26, 0.95);
+  right: 10px;
+  bottom: 60px;
+  width: 236px;
+  background: rgba(27, 27, 25, 0.95);
   border: 2px solid #000;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 8px 22px rgba(0,0,0,0.65);
-  border-radius: 8px;
-  color: #eef2f7;
-  padding: 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+  border-radius: 6px;
+  color: #f0efe9;
+  padding: 9px;
   z-index: 36;
 }
 .infostand-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,0.14);
-  padding-bottom: 6px;
-  margin-bottom: 8px;
+  border-bottom: 1px solid #3a3a35;
+  padding-bottom: 5px;
+  margin-bottom: 7px;
   font-weight: 800;
-  font-size: 13px;
+  font-size: 12px;
 }
 .infostand-body { display: flex; gap: 8px; align-items: center; }
 .infostand-avatar-box {
-  width: 72px;
-  height: 112px;
-  background: radial-gradient(circle at 50% 75%, rgba(255,255,255,0.16), rgba(0,0,0,0.42));
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 6px;
+  width: 70px;
+  height: 110px;
+  background: #141412;
+  border: 1px solid #3a3a35;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -335,34 +376,49 @@
 .badge-slot {
   width: 42px;
   height: 42px;
-  background: rgba(0, 0, 0, 0.42);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 5px;
+  background: #141412;
+  border: 1px solid #3a3a35;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .infostand-motto {
-  margin-top: 8px;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 5px;
+  margin-top: 7px;
+  background: #141412;
+  border: 1px solid #3a3a35;
+  border-radius: 4px;
   padding: 5px 7px;
   font-size: 11px;
-  color: #d6dfe8;
+  color: #d0d3d6;
 }
-.infostand-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.infostand-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
 
-/* ---------------- PERSISTENT BOTTOM HABBO R63B / NITRO DOCK ---------------- */
+/* ---------------- ME POPUP MENU ABOVE TOOLBAR AVATAR ---------------- */
+.me-popup-menu {
+  position: absolute;
+  bottom: 56px;
+  left: 215px;
+  background: rgba(27, 27, 25, 0.96);
+  border: 2px solid #000;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+  border-radius: 6px;
+  padding: 6px;
+  display: flex;
+  gap: 5px;
+  z-index: 65;
+}
+
+/* ---------------- BOTTOM FLASH-UI TOOLBAR ---------------- */
 .illumina-toolbar {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 52px;
-  background: linear-gradient(180deg, #2e2e2b 0%, #1b1b19 100%);
-  border-top: 2px solid #000;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+  height: 51px;
+  background: #1f1f1c;
+  border-top: 2px solid #000000;
+  box-shadow: inset 0 1px 0 #3f3e39;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -371,85 +427,110 @@
   z-index: 60;
 }
 .tb-group { display: flex; align-items: center; gap: 5px; }
+.tb-divider {
+  width: 1px;
+  height: 30px;
+  background: #0d0d0b;
+  border-right: 1px solid #383732;
+  margin: 0 3px;
+}
 .tb-icon-btn {
   height: 38px;
   min-width: 38px;
-  padding: 0 10px;
-  background: linear-gradient(180deg, #474742 0%, #2a2a27 100%);
-  border: 2px solid #000;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 2px 0 rgba(0,0,0,0.45);
-  border-radius: 7px;
-  color: #f5f5f0;
-  font-weight: 800;
-  font-size: 12px;
+  padding: 0 7px;
+  background: #2f2f2b;
+  border: 1px solid #000;
+  box-shadow: inset 0 1px 0 #4d4c46, 0 1px 0 #000;
+  border-radius: 5px;
+  color: #f0efe9;
+  font-weight: 700;
+  font-size: 11px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
 }
-.tb-icon-btn:hover { filter: brightness(1.12); }
-.tb-icon-btn.active { background: linear-gradient(180deg, #3b8db8 0%, #246182 100%); }
-.tb-icon-btn.console-yellow { background: linear-gradient(180deg, #ffe04d 0%, #d49013 100%); color: #1b1605; }
-.tb-me-avatar { width: 28px; height: 30px; object-fit: none; object-position: center -6px; }
+.tb-icon-btn:hover { background: #3c3c37; }
+.tb-icon-btn.active {
+  background: #296585;
+  box-shadow: inset 0 1px 0 #5aa4c9;
+}
+.tb-me-avatar { width: 28px; height: 31px; object-fit: none; object-position: center -6px; }
 
 .tb-chat-wrap {
   flex: 1;
-  max-width: 510px;
+  max-width: 490px;
+  height: 34px;
   display: flex;
   align-items: center;
   background: #ffffff;
-  border: 2px solid #000;
-  border-radius: 8px;
-  padding: 2px 4px 2px 6px;
-  box-shadow: inset 0 2px 3px rgba(0,0,0,0.18);
+  border: 2px solid #000000;
+  border-radius: 6px;
+  padding: 0 4px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
 }
 .tb-chat-input {
   flex: 1;
   border: 0;
   background: transparent;
   color: #111;
-  font-size: 13px;
+  font-size: 12px;
   font-family: inherit;
-  padding: 6px 6px;
+  padding: 4px 7px;
 }
 .tb-chat-input:focus { outline: none; }
 
-/* ---------------- DRAGGABLE HABBO R63B / ILLUMINA WINDOWS ---------------- */
+.friend-slot {
+  width: 34px;
+  height: 36px;
+  background: #171715;
+  border: 1px solid #3a3934;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.friend-slot:hover { border-color: #6abce6; }
+
+/* ---------------- CLASSIC HABBO DRAGGABLE WINDOWS ---------------- */
 .il-window {
   position: absolute;
-  background: var(--il-win-bg);
-  border: 2px solid var(--il-win-border);
-  box-shadow: inset 0 2px 0 var(--il-win-inner), 0 14px 36px rgba(0, 0, 0, 0.72);
-  border-radius: 8px;
+  background: var(--hb-win-bg);
+  border: 2px solid #000000;
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 24px rgba(0, 0, 0, 0.65);
+  border-radius: 7px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   max-width: calc(100vw - 16px);
-  max-height: calc(100vh - 76px);
+  max-height: calc(100vh - 72px);
 }
 .il-titlebar {
-  background: var(--il-head-bg);
-  color: #fff;
-  padding: 7px 10px;
-  font-weight: 800;
-  font-size: 13px;
+  height: 31px;
+  background: var(--hb-header);
+  box-shadow: inset 0 2px 0 var(--hb-header-top), inset 0 -2px 0 var(--hb-header-bot);
+  color: #ffffff;
+  padding: 0 8px 0 12px;
+  font-weight: 700;
+  font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 2px solid #000000;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+  border-bottom: 1px solid #000000;
   cursor: grab;
-  text-shadow: 0 1px 0 rgba(0,0,0,0.7);
+  text-shadow: 0 1px 0 #133140;
 }
 .il-titlebar:active { cursor: grabbing; }
 .il-close {
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
+  width: 19px;
+  height: 19px;
+  border-radius: 3px;
   border: 1px solid #000;
-  background: linear-gradient(180deg, #f05656 0%, #b82525 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+  background: #d63838;
+  box-shadow: inset 0 1px 0 #f58484, inset 0 -1px 0 #8f1d1d;
   color: #fff;
   font-weight: 900;
   font-size: 13px;
@@ -460,87 +541,124 @@
 }
 .il-body { padding: 10px; overflow-y: auto; flex: 1; min-height: 0; }
 
+/* Authentic Habbo Beveled Buttons */
 .il-btn {
-  border: 1px solid #000;
+  border: 1px solid #000000;
   border-bottom-width: 2px;
-  border-radius: 5px;
-  padding: 6px 12px;
-  font-weight: 800;
-  font-size: 12px;
+  border-radius: 4px;
+  padding: 5px 11px;
+  font-weight: 700;
+  font-size: 11px;
   font-family: inherit;
   cursor: pointer;
-  color: #fff;
-  background: linear-gradient(180deg, #545d6e 0%, #343b47 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+  color: #1a1c1e;
+  background: #f2f1eb;
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 #c7c4b8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
 }
-.il-btn:hover { filter: brightness(1.08); }
-.il-btn-green { background: linear-gradient(180deg, #42c453 0%, #228730 100%); }
-.il-btn-blue { background: linear-gradient(180deg, #3ea2e6 0%, #1c6ca6 100%); }
-.il-btn-gold { background: linear-gradient(180deg, #ffd84d 0%, #cf8711 100%); color: #1f1603; }
-.il-btn-red { background: linear-gradient(180deg, #eb5252 0%, #ad2121 100%); }
-.il-btn-xs { padding: 4px 8px; font-size: 11px; }
+.il-btn:hover { filter: brightness(1.04); }
+.il-btn:active { transform: translateY(1px); }
+.il-btn-green {
+  background: #3ba848;
+  color: #ffffff;
+  text-shadow: 0 1px 0 #185220;
+  box-shadow: inset 0 1px 0 #75db81, inset 0 -1px 0 #216b2a;
+}
+.il-btn-blue {
+  background: #2f7dad;
+  color: #ffffff;
+  text-shadow: 0 1px 0 #123c57;
+  box-shadow: inset 0 1px 0 #6bb7e6, inset 0 -1px 0 #1c5375;
+}
+.il-btn-gold {
+  background: #e6a817;
+  color: #1c1402;
+  box-shadow: inset 0 1px 0 #ffe680, inset 0 -1px 0 #9e6e05;
+}
+.il-btn-red {
+  background: #cc3535;
+  color: #ffffff;
+  text-shadow: 0 1px 0 #591111;
+  box-shadow: inset 0 1px 0 #f27979, inset 0 -1px 0 #821b1b;
+}
+.il-btn-xs { padding: 3px 7px; font-size: 11px; }
 
 .il-input, .il-select {
   width: 100%;
-  background: var(--il-input-bg);
-  color: var(--il-text);
-  border: 1px solid var(--il-input-border);
-  border-radius: 5px;
-  padding: 7px 9px;
+  background: #ffffff;
+  color: #141618;
+  border: 1px solid #7c8085;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
+  border-radius: 4px;
+  padding: 6px 8px;
   font-size: 12px;
   font-family: inherit;
 }
-.il-input:focus, .il-select:focus { outline: none; border-color: #2b75ad; }
+.il-input:focus, .il-select:focus { outline: none; border-color: #2f7dad; }
 
-.il-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+/* Authentic Habbo Folder Tabs */
+.il-tabs {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #9c998e;
+  padding-bottom: 0;
+  margin-bottom: 8px;
+}
 .il-tab {
-  background: var(--il-win-panel);
-  color: var(--il-muted);
-  border: 1px solid var(--il-input-border);
-  border-radius: 5px;
-  padding: 5px 10px;
+  background: var(--hb-win-sub);
+  color: var(--hb-muted);
+  border: 1px solid #8c897e;
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  padding: 5px 11px;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
-.il-tab.active { background: #2b75ad; color: #fff; border-color: #000; }
+.il-tab.active {
+  background: var(--hb-win-card);
+  color: var(--hb-text);
+  border-color: #000000;
+}
 
-.cat-split { display: grid; grid-template-columns: 165px 1fr; gap: 10px; min-height: 390px; }
+/* Catalogue 2-pane layout */
+.cat-split { display: grid; grid-template-columns: 172px 1fr; gap: 8px; min-height: 385px; }
 .cat-nav {
-  background: var(--il-win-card);
-  border: 1px solid var(--il-input-border);
-  border-radius: 6px;
-  padding: 6px;
+  background: var(--hb-win-card);
+  border: 1px solid #9c998e;
+  border-radius: 4px;
+  padding: 4px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 .cat-nav-item {
   border: 0;
   background: transparent;
-  color: var(--il-text);
+  color: var(--hb-text);
   text-align: left;
-  padding: 7px 8px;
-  border-radius: 5px;
+  padding: 5px 7px;
+  border-radius: 3px;
   font-size: 12px;
   font-weight: 700;
+  font-family: inherit;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 7px;
 }
 .cat-nav-item:hover { background: rgba(0,0,0,0.06); }
-.cat-nav-item.active { background: #2b75ad; color: #fff; }
+.cat-nav-item.active { background: #367897; color: #fff; }
 
 .cat-preview-stage {
-  height: 126px;
-  background: radial-gradient(circle at 50% 68%, rgba(77, 168, 232, 0.25), var(--il-win-card) 75%);
-  border: 1px solid var(--il-input-border);
-  border-radius: 6px;
+  height: 124px;
+  background: var(--hb-win-card);
+  border: 1px solid #9c998e;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -549,122 +667,133 @@
 }
 .icon-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 4px;
   max-height: 175px;
   overflow-y: auto;
-  padding: 4px;
-  background: var(--il-win-card);
-  border: 1px solid var(--il-input-border);
-  border-radius: 6px;
+  padding: 5px;
+  background: var(--hb-win-sunken);
+  border: 1px solid #8c897e;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.15);
+  border-radius: 4px;
 }
 .icon-cell {
-  height: 54px;
-  background: var(--il-win-panel);
-  border: 2px solid transparent;
-  border-radius: 6px;
+  height: 46px;
+  background: var(--hb-win-sub);
+  border: 1px solid #9e9b90;
+  border-radius: 3px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   position: relative;
 }
-.icon-cell:hover { border-color: #2b75ad; }
-.icon-cell.selected { border-color: #e09812; background: rgba(255, 212, 71, 0.22); }
+.icon-cell:hover { background: #ffffff; }
+.icon-cell.selected {
+  background: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: inset 0 0 0 1px #f5b822;
+}
 .stack-count {
   position: absolute;
-  top: 2px;
-  right: 3px;
-  background: #1b1e21;
-  color: #ffd447;
+  top: 1px;
+  right: 2px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000;
   font-size: 9px;
-  font-weight: 900;
-  padding: 1px 4px;
-  border-radius: 3px;
+  font-weight: 800;
+  padding: 0 3px;
+  line-height: 1.2;
 }
 
+/* Navigator room rows */
 .nav-room-item {
-  background: var(--il-win-card);
-  border: 1px solid var(--il-input-border);
-  border-radius: 6px;
-  padding: 7px 10px;
+  background: var(--hb-win-card);
+  border: 1px solid #9c998e;
+  border-radius: 4px;
+  padding: 5px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   cursor: pointer;
 }
-.nav-room-item:hover { border-color: #2b75ad; }
+.nav-room-item:hover { background: #ffffff; border-color: #367897; }
 .pop-pill {
-  min-width: 42px;
+  min-width: 40px;
   text-align: center;
-  padding: 3px 7px;
-  border-radius: 4px;
-  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 800;
   font-size: 11px;
   color: #fff;
-  background: #2e8540;
+  background: #46a64f;
   border: 1px solid #000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
-.pop-pill.empty { background: #6b7280; }
-.pop-pill.hot { background: #d96b16; }
+.pop-pill.empty { background: #85888c; }
+.pop-pill.hot { background: #d97318; }
 
-.wardrobe-layout { display: grid; grid-template-columns: 155px 1fr; gap: 12px; }
+.wardrobe-layout { display: grid; grid-template-columns: 150px 1fr; gap: 10px; }
 .wardrobe-stage {
-  background: radial-gradient(circle at 50% 68%, rgba(94,194,255,0.28), var(--il-win-card) 75%);
-  border: 1px solid var(--il-input-border);
-  border-radius: 8px;
+  background: var(--hb-win-card);
+  border: 1px solid #9c998e;
+  border-radius: 4px;
   padding: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  min-height: 250px;
+  min-height: 245px;
 }
 .set-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
-  gap: 6px;
-  max-height: 165px;
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  gap: 4px;
+  max-height: 160px;
   overflow-y: auto;
-  background: var(--il-win-card);
-  border: 1px solid var(--il-input-border);
-  border-radius: 6px;
-  padding: 6px;
+  background: var(--hb-win-sunken);
+  border: 1px solid #8c897e;
+  border-radius: 4px;
+  padding: 5px;
 }
 .set-thumb {
-  height: 54px;
-  background: var(--il-win-panel);
-  border: 2px solid transparent;
-  border-radius: 6px;
+  height: 50px;
+  background: var(--hb-win-card);
+  border: 1px solid #9e9b90;
+  border-radius: 3px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   cursor: pointer;
 }
-.set-thumb.active { border-color: #e09812; background: rgba(255,212,71,0.2); }
-.palette-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-.color-chip { width: 22px; height: 22px; border-radius: 4px; border: 2px solid #000; cursor: pointer; }
-.color-chip.active { outline: 2px solid #e09812; outline-offset: 1px; }
+.set-thumb.active { border: 2px solid #000; background: #fff; }
+.palette-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.color-chip { width: 20px; height: 20px; border-radius: 3px; border: 1px solid #000; cursor: pointer; }
+.color-chip.active { outline: 2px solid #000; outline-offset: 1px; }
 
 .frank-alert {
   position: fixed;
-  top: 74px;
+  top: 72px;
   left: 50%;
   transform: translateX(-50%);
-  width: 400px;
+  width: 390px;
   max-width: calc(100vw - 24px);
-  background: #ebe9e1;
-  color: #1c2024;
+  background: #e9e7df;
+  color: #1a1c1e;
   border: 2px solid #000;
-  box-shadow: 0 18px 44px rgba(0,0,0,0.75);
-  border-radius: 8px;
+  box-shadow: inset 0 1px 0 #fff, 0 12px 32px rgba(0,0,0,0.75);
+  border-radius: 6px;
   z-index: 150;
   overflow: hidden;
 }
 
 @media (max-width: 780px) {
   .hv-container, .cat-split, .wardrobe-layout { grid-template-columns: 1fr; }
-  .tb-label { display: none; }
+  .friend-slot { display: none; }
 }

@@ -1,13 +1,18 @@
 // ============================================================================
-// Arch Hotel — PixiJS v7 WebGL Nitro Isometric Room & Avatar Renderer
-// Pure #000000 Habbo room void, Golden-Oak 64x32 floor slabs, multi-elevation
-// stairs, cutaway plaster walls + doorway, exact Habbo sprite foot anchors,
-// 8-direction A* pathfinding, sitting & bed-laying, and Camera PNG capture.
+// Arch Hotel — PixiJS v7 WebGL Nitro Isometric Room & Avatar Engine
+// - Butter-smooth 60 FPS sub-tile & stair Z-interpolation + preloaded walk frames
+// - Live animated furniture FX (Dragon Lamp fire, Fountain water jets,
+//   Holo-Dice 1s spin tumble, Samovar steam, Gold Bar glint)
+// - Live avatar animations (speaking mouth 'spk', eye blink, 2-frame wave,
+//   pixel typing speech bubble '[...]', floating pixel 'Zzz')
+// - Core Habbo Retro mechanics: Doorway spawn protection, Avatar tile collision,
+//   allow_walkthrough, strict Z-stacking validation, walk-to-adjacent-tile
+//   proximity interaction, doorway exit, and click-avatar look-at!
 // ============================================================================
 
 import * as PIXI from 'pixi.js';
 import { DEFAULT_FIGURE, FURNI_BY_KEY, ROOM_GEOMETRY, ROOM_MODELS } from '../config/hotelData.js';
-import { getAvatarUrl, getFurniRenderUrl, loadPixiTexture } from '../services/imager.js';
+import { getAvatarUrl, getCachedTexture, getFurniRenderUrl, loadPixiTexture, preloadAvatarFrames } from '../services/imager.js';
 import { sound } from '../services/sound.js';
 
 const { tileWidth: TW, tileHeight: TH, elevationStep: ELEV, floorThickness: F_THICK, wallHeight: W_H, wallThickness: W_THICK } = ROOM_GEOMETRY;
@@ -44,10 +49,12 @@ export class PixiRoomEngine {
   constructor(mountEl, callbacks = {}) {
     this.mountEl = mountEl;
     this.cb = callbacks;
+    // callbacks: onWalk, onSelectAvatar, onSelectFurni, onDoubleClickFurni,
+    //            onPlaceFurni, onMoveFurni, onBlockedPlacement, onDoorExit
 
     this.app = new PIXI.Application({
       resizeTo: mountEl,
-      backgroundColor: 0x000000, // Pure classic Habbo R63B / Nitro black void!
+      backgroundColor: 0x000000,
       antialias: false,
       resolution: Math.min(window.devicePixelRatio || 1, 2),
       autoDensity: true,
@@ -74,8 +81,10 @@ export class PixiRoomEngine {
     this.cols = 0;
     this.items = [];
     this.furniSprites = new Map();
+    this.diceRolls = new Map(); // itemId -> { until, finalVal }
     this.avatars = new Map();
     this.myId = null;
+    this.pendingAdjacentInteract = null; // item waiting for avatar to arrive next to it
 
     this.hoverTile = null;
     this.selectedEntity = null;
@@ -92,7 +101,7 @@ export class PixiRoomEngine {
 
     this.elapsed = 0;
     this._bindInput();
-    this.app.ticker.add((delta) => this._tick(delta / 60));
+    this.app.ticker.add((delta) => this._tick(Math.min(0.05, delta / 60)));
   }
 
   destroy() {
@@ -146,8 +155,19 @@ export class PixiRoomEngine {
     return this.grid[y][x];
   }
 
+  // Smooth bilinear/continuous Z lookup so climbing stairs never snaps vertically!
+  getSmoothTileZ(fx, fy) {
+    const x0 = Math.floor(fx), y0 = Math.floor(fy);
+    const x1 = Math.ceil(fx), y1 = Math.ceil(fy);
+    const z0 = this.getTileZ(x0, y0) ?? this.getTileZ(Math.round(fx), Math.round(fy)) ?? 0;
+    const z1 = this.getTileZ(x1, y1) ?? z0;
+    const frac = Math.hypot(fx - x0, fy - y0) / Math.max(1, Math.hypot(x1 - x0, y1 - y0));
+    return z0 + (z1 - z0) * Math.min(1, frac);
+  }
+
   setRoom(room, items = []) {
     this.room = room;
+    this.pendingAdjacentInteract = null;
     this._parseHeightmap(room);
     this._drawRoomArchitecture();
     this.setItems(items);
@@ -197,6 +217,53 @@ export class PixiRoomEngine {
     this._drawRoomArchitecture();
   }
 
+  // ==========================================================================
+  // CORE HABBO RETRO PLACEMENT & COLLISION VALIDATION RULES
+  // ==========================================================================
+  validateFurniPlacement(furniKey, x, y, excludeItemId = null) {
+    if (this.getTileZ(x, y) === null) {
+      return { ok: false, reason: 'Invalid floor tile.' };
+    }
+    const doorX = this.room?.door_x ?? 0;
+    const doorY = this.room?.door_y ?? 5;
+    // Rule 1: NEVER allow placing furniture in the room doorway spawn or immediate entry step!
+    if ((x === doorX && y === doorY) || (x === doorX + 1 && y === doorY)) {
+      return { ok: false, reason: 'Cannot place furniture in the room doorway entrance!' };
+    }
+
+    const def = FURNI_BY_KEY[furniKey];
+    // Rule 2: Cannot place solid non-walkable/non-sittable furniture onto an avatar's tile!
+    if (!def?.walkable && !def?.sittable && !def?.layable) {
+      for (const av of this.avatars.values()) {
+        if (Math.round(av.x) === x && Math.round(av.y) === y) {
+          return { ok: false, reason: 'Cannot place solid furniture on a tile occupied by a Habbo!' };
+        }
+      }
+    }
+
+    // Rule 3: Strict Z-stacking check — existing items on this tile must either be flat rugs OR stackable tables/bars!
+    const existing = this.items.filter(it => it.x === x && it.y === y && it.id !== excludeItemId);
+    for (const it of existing) {
+      const exDef = FURNI_BY_KEY[it.furni_key];
+      if (!exDef?.walkable && !exDef?.canStackOn) {
+        return { ok: false, reason: `Cannot stack on top of ${exDef?.name || 'that item'}!` };
+      }
+    }
+    return { ok: true, reason: '' };
+  }
+
+  isAvatarOccupying(x, y, ignoreAvatarId = null) {
+    if (this.room?.allow_walkthrough) return false;
+    for (const av of this.avatars.values()) {
+      if (av.id === ignoreAvatarId) continue;
+      if (Math.round(av.x) === x && Math.round(av.y) === y) return true;
+    }
+    return false;
+  }
+
+  // ==========================================================================
+  // ROOM ARCHITECTURE DRAWING
+  // ==========================================================================
   _drawRoomArchitecture() {
     this.wallLayer.removeChildren();
     this.floorLayer.removeChildren();
@@ -215,7 +282,6 @@ export class PixiRoomEngine {
     }
     const wallTopYOffset = W_H + maxZ * ELEV;
 
-    // 1. Cutaway Back Walls + Top Cutaway Plaster Cap + Doorway
     const wg = new PIXI.Graphics();
     for (let y = 0; y < this.rows; y++) {
       for (let x = 0; x < this.cols; x++) {
@@ -225,7 +291,6 @@ export class PixiRoomEngine {
         const topAbsOffset = wallTopYOffset - z * ELEV;
         const isDoor = (x === doorX && y === doorY);
 
-        // Left wall
         if (this.getTileZ(x - 1, y) === null) {
           const x0 = p.x, y0 = p.y;
           const x1 = p.x - TW / 2, y1 = p.y + TH / 2;
@@ -241,7 +306,6 @@ export class PixiRoomEngine {
             wg.closePath();
             wg.endFill();
 
-            // Pure black Habbo doorway opening
             wg.beginFill(0x000000);
             wg.lineStyle(1, shadeNum(wallCol, -35), 0.8);
             wg.moveTo(x0, y0);
@@ -261,7 +325,6 @@ export class PixiRoomEngine {
             wg.endFill();
           }
 
-          // Crisp lighter cutaway top plaster rim (exact Habbo R63B wall top!)
           wg.beginFill(shadeNum(wallCol, 22));
           wg.lineStyle(1, 0x000000, 0.55);
           wg.moveTo(x0, y0 - topAbsOffset);
@@ -283,7 +346,6 @@ export class PixiRoomEngine {
           }
         }
 
-        // Right wall
         if (this.getTileZ(x, y - 1) === null && !isDoor) {
           const x0 = p.x, y0 = p.y;
           const x1 = p.x + TW / 2, y1 = p.y + TH / 2;
@@ -321,7 +383,6 @@ export class PixiRoomEngine {
     }
     this.wallLayer.addChild(wg);
 
-    // 2. Classic Habbo Golden-Oak Floor Slabs & Stairs
     const fg = new PIXI.Graphics();
     for (let y = 0; y < this.rows; y++) {
       for (let x = 0; x < this.cols; x++) {
@@ -333,7 +394,6 @@ export class PixiRoomEngine {
         const zWest = this.getTileZ(x - 1, y);
         const isStairNorth = zNorth !== null && zNorth === z + 1;
         const isStairWest = !isStairNorth && zWest !== null && zWest === z + 1;
-
         const tileTone = (x + y) % 2 === 0 ? floorCol : shadeNum(floorCol, -3);
 
         if (isStairNorth || isStairWest) {
@@ -348,7 +408,6 @@ export class PixiRoomEngine {
           fg.closePath();
           fg.endFill();
 
-          // Subtle diagonal wood-plank seam (authentic Habbo default floor detail)
           fg.lineStyle(1, shadeNum(floorCol, -11), 0.35);
           fg.moveTo(p.x - TW / 4, p.y + TH / 4);
           fg.lineTo(p.x + TW / 4, p.y + (TH * 3) / 4);
@@ -436,7 +495,7 @@ export class PixiRoomEngine {
   }
 
   // ==========================================================================
-  // FURNITURE
+  // FURNITURE + LIVE 60 FPS ANIMATED PIXEL FX LAYER
   // ==========================================================================
   setItems(items = []) {
     for (const c of this.furniSprites.values()) c.destroy({ children: true });
@@ -462,6 +521,14 @@ export class PixiRoomEngine {
     }
   }
 
+  // Trigger 1-second animated Holo-Dice tumble before landing on rolled number!
+  triggerDiceSpin(itemId, finalVal) {
+    this.diceRolls.set(itemId, {
+      until: this.elapsed + 0.95,
+      finalVal
+    });
+  }
+
   computeStackZ(x, y, excludeId = null) {
     const baseZ = this.getTileZ(x, y) ?? 0;
     const stackHere = this.items.filter(it => it.x === x && it.y === y && it.id !== excludeId);
@@ -482,10 +549,27 @@ export class PixiRoomEngine {
       container = new PIXI.Container();
       container.eventMode = 'static';
       container.cursor = 'pointer';
+
+      const glow = new PIXI.Graphics();
       const sprite = new PIXI.Sprite();
       sprite.anchor.set(0.5, 0.92);
-      container.addChild(sprite);
+      const fx = new PIXI.Graphics();
+      const diceLabel = new PIXI.Text('', {
+        fontFamily: 'Ubuntu, monospace',
+        fontSize: 11,
+        fontWeight: 'bold',
+        fill: 0x7ef9ff,
+        stroke: 0x000000,
+        strokeThickness: 3
+      });
+      diceLabel.anchor.set(0.5, 1.0);
+      diceLabel.y = -32;
+
+      container.addChild(glow, sprite, fx, diceLabel);
+      container._glow = glow;
       container._sprite = sprite;
+      container._fx = fx;
+      container._diceLabel = diceLabel;
 
       container.on('pointertap', (e) => {
         e.stopPropagation();
@@ -493,7 +577,7 @@ export class PixiRoomEngine {
         const key = `furni:${item.id}`;
         const cur = this.items.find(x => x.id === item.id) || item;
         if (this.lastClickKey === key && now - this.lastClickTime < 380) {
-          this.cb.onDoubleClickFurni?.(cur);
+          this._handleFurniDoubleClick(cur);
           this.lastClickKey = '';
         } else {
           this.lastClickKey = key;
@@ -507,6 +591,7 @@ export class PixiRoomEngine {
       this.furniSprites.set(item.id, container);
     }
 
+    container._item = item;
     const def = FURNI_BY_KEY[item.furni_key];
     const z = Math.max(this.getTileZ(item.x, item.y) ?? 0, Number(item.z || 0));
     const p = this.tileToScreen(item.x, item.y, z);
@@ -522,9 +607,154 @@ export class PixiRoomEngine {
     if (!container.destroyed) container._sprite.texture = tex;
   }
 
+  // Real Habbo Proximity Rule: Holo-Dice & Samovar require standing on an adjacent tile!
+  _handleFurniDoubleClick(item) {
+    const me = this.avatars.get(this.myId);
+    const def = FURNI_BY_KEY[item.furni_key];
+    if (!me) return;
+
+    const requiresProximity = def?.isDice || def?.givesHanditem;
+    const dist = Math.max(Math.abs(Math.round(me.x) - item.x), Math.abs(Math.round(me.y) - item.y));
+
+    if (requiresProximity && dist > 1) {
+      // Find closest walkable adjacent tile around item
+      const adjCandidates = [
+        [item.x + 1, item.y], [item.x, item.y + 1], [item.x - 1, item.y], [item.x, item.y - 1],
+        [item.x + 1, item.y + 1], [item.x - 1, item.y + 1], [item.x + 1, item.y - 1], [item.x - 1, item.y - 1]
+      ].filter(([ax, ay]) => this.isTileWalkable(ax, ay, true));
+
+      adjCandidates.sort((a, b) => Math.hypot(a[0] - me.x, a[1] - me.y) - Math.hypot(b[0] - me.x, b[1] - me.y));
+
+      for (const [ax, ay] of adjCandidates) {
+        if (this.walkMeTo(ax, ay)) {
+          this.pendingAdjacentInteract = item;
+          return;
+        }
+      }
+      this.cb.onBlockedPlacement?.(`You must stand next to the ${def?.name || 'item'} to use it!`);
+      return;
+    }
+
+    // Face the item before interacting
+    if (dist === 1) {
+      me.dir = deltaToHabboDir(item.x - Math.round(me.x), item.y - Math.round(me.y), me.dir);
+      me.headDir = me.dir;
+    }
+    this.cb.onDoubleClickFurni?.(item);
+  }
+
+  _animateFurnitureFX() {
+    const t = this.elapsed;
+    for (const [itemId, container] of this.furniSprites.entries()) {
+      const item = container._item;
+      if (!item || container.destroyed) continue;
+      const fx = container._fx;
+      const glow = container._glow;
+      const diceLbl = container._diceLabel;
+      fx.clear();
+      glow.clear();
+      diceLbl.text = '';
+
+      const key = item.furni_key;
+
+      // 1. Dragon Lamps — multi-frame animated pixel fire flame & floor glow when state=1!
+      if (key.startsWith('rare_dragonlamp') && item.state > 0) {
+        const isBlue = key.endsWith('*1');
+        const isSilver = key.endsWith('*2');
+        const isJade = key.endsWith('*3');
+        const cOuter = isBlue ? 0x1e88e5 : isSilver ? 0x90caf9 : isJade ? 0x2ecc71 : 0xe65100;
+        const cMid = isBlue ? 0x4fc3f7 : isSilver ? 0xe3f2fd : isJade ? 0x69f0ae : 0xff9800;
+        const cCore = isBlue ? 0xe1f5fe : 0xfff59d;
+
+        const dirSign = item.rot === 4 ? -1 : 1;
+        const mx = 14 * dirSign;
+        const my = -34;
+        const flicker = Math.floor(t * 12) % 3;
+
+        glow.beginFill(cMid, 0.14 + Math.sin(t * 8) * 0.04);
+        glow.drawEllipse(mx * 0.5, -6, 24, 12);
+        glow.endFill();
+
+        // Crisp 2px pixel-grid fire blocks
+        fx.beginFill(cOuter, 0.92);
+        fx.drawRect(mx - 3, my - 4 - flicker * 2, 8, 8);
+        fx.drawRect(mx + dirSign * 3, my - 8 - flicker * 2, 6, 6);
+        fx.endFill();
+
+        fx.beginFill(cMid, 0.96);
+        fx.drawRect(mx - 1, my - 5 - flicker * 2, 5, 6);
+        fx.drawRect(mx + dirSign * 2, my - 10 - ((flicker + 1) % 3) * 2, 4, 4);
+        fx.endFill();
+
+        fx.beginFill(cCore, 1);
+        fx.drawRect(mx, my - 3 - flicker, 3, 3);
+        fx.endFill();
+      }
+
+      // 2. Granite Fountain — animated pixel water droplets when state=1!
+      if (key === 'rare_fountain_niko' && item.state > 0) {
+        const phase = (t * 6) % 1;
+        fx.beginFill(0xb3e5fc, 0.9);
+        for (let i = 0; i < 4; i++) {
+          const p = (phase + i * 0.25) % 1;
+          const dx = (i % 2 === 0 ? -1 : 1) * (4 + p * 11);
+          const dy = -42 + (p * p - p * 0.65) * 32;
+          fx.drawRect(Math.round(dx), Math.round(dy), 2, 2);
+        }
+        fx.endFill();
+      }
+
+      // 3. Holo-Dice — 1s rapid casino tumble spin animation + floating holo number!
+      if (key === 'edicehc') {
+        const spin = this.diceRolls.get(itemId);
+        if (spin && t < spin.until) {
+          const face = 1 + (Math.floor(t * 16) % 6);
+          glow.beginFill(0x00e5ff, 0.25 + Math.sin(t * 24) * 0.1);
+          glow.drawEllipse(0, -16, 16, 16);
+          glow.endFill();
+          diceLbl.text = String(face);
+          diceLbl.style.fill = 0x7ef9ff;
+        } else {
+          if (spin) this.diceRolls.delete(itemId);
+          if (item.state > 0) {
+            diceLbl.text = String(item.state);
+            diceLbl.style.fill = 0xfff59d;
+          }
+        }
+      }
+
+      // 4. Russian Samovar — rising pixel steam puffs when state=1!
+      if (key === 'samovar' && item.state > 0) {
+        const p = (t * 1.4) % 1;
+        fx.beginFill(0xffffff, (1 - p) * 0.65);
+        fx.drawRect(Math.round(Math.sin(t * 4) * 3), Math.round(-38 - p * 14), 3, 3);
+        fx.endFill();
+      }
+
+      // 5. Gold Bullion Bar — subtle periodic pixel sparkle
+      if (key === 'CF_50_goldbar') {
+        const cycle = (t * 0.9 + (item.x + item.y) * 0.37) % 3.5;
+        if (cycle < 0.35) {
+          fx.beginFill(0xffffff, 0.95);
+          fx.drawRect(-3, -15, 7, 1);
+          fx.drawRect(0, -18, 1, 7);
+          fx.endFill();
+        }
+      }
+    }
+  }
+
   // ==========================================================================
-  // AVATARS
+  // AVATARS + SMOOTH 60 FPS WALK, SPEAK MOUTH, BLINK, WAVE & PIXEL TYPING BUBBLE
   // ==========================================================================
+  markAvatarSpeaking(usernameOrId, durationSec = 2.4) {
+    for (const av of this.avatars.values()) {
+      if (av.id === usernameOrId || av.username === usernameOrId) {
+        av.speakingUntil = this.elapsed + durationSec;
+      }
+    }
+  }
+
   upsertAvatar(data) {
     let av = this.avatars.get(data.id);
     if (!av) {
@@ -533,24 +763,24 @@ export class PixiRoomEngine {
       container.cursor = 'pointer';
 
       const shadow = new PIXI.Graphics();
-      shadow.beginFill(0x000000, 0.25);
+      shadow.beginFill(0x000000, 0.26);
       shadow.drawEllipse(0, 0, 14, 7);
       shadow.endFill();
 
       const sprite = new PIXI.Sprite();
-      // Official habbo-imaging 64x110 PNG places feet ~12px above bottom edge
       sprite.anchor.set(0.5, 0.89);
 
-      const badgeText = new PIXI.Text('', {
-        fontFamily: 'Ubuntu, Inter, sans-serif',
-        fontSize: 11,
+      // Pixel-art typing speech bubble & Zzz sleep graphics (ZERO emojis!)
+      const statusGfx = new PIXI.Graphics();
+      const statusTxt = new PIXI.Text('', {
+        fontFamily: 'Ubuntu, monospace',
+        fontSize: 10,
         fontWeight: 'bold',
-        fill: 0xffffff,
+        fill: 0xdbeafe,
         stroke: 0x000000,
         strokeThickness: 3
       });
-      badgeText.anchor.set(0.5, 1.0);
-      badgeText.y = -88;
+      statusTxt.anchor.set(0.5, 1.0);
 
       const selArrow = new PIXI.Graphics();
       selArrow.beginFill(0x52e052);
@@ -562,7 +792,10 @@ export class PixiRoomEngine {
       selArrow.endFill();
       selArrow.visible = false;
 
-      container.addChild(shadow, sprite, badgeText, selArrow);
+      container.addChild(shadow, sprite, statusGfx, statusTxt, selArrow);
+
+      const startX = data.x ?? (this.room?.door_x ?? 0);
+      const startY = data.y ?? (this.room?.door_y ?? 5);
 
       av = {
         id: data.id,
@@ -571,15 +804,18 @@ export class PixiRoomEngine {
         figure: data.figure || DEFAULT_FIGURE,
         rank: data.rank || 'Member',
         badges: data.badges || ['HC1'],
-        x: data.x ?? (this.room?.door_x ?? 0),
-        y: data.y ?? (this.room?.door_y ?? 5),
-        z: this.getTileZ(data.x ?? 0, data.y ?? 5) ?? 0,
+        x: startX,
+        y: startY,
+        z: this.getTileZ(startX, startY) ?? 0,
         dir: data.dir ?? 2,
         headDir: data.headDir ?? data.dir ?? 2,
         path: [],
         sitting: !!data.sitting,
         laying: !!data.laying,
         wavingUntil: 0,
+        speakingUntil: 0,
+        nextBlinkAt: this.elapsed + 3 + Math.random() * 5,
+        blinkUntil: 0,
         dancing: !!data.dancing,
         idle: !!data.idle,
         typing: !!data.typing,
@@ -592,26 +828,42 @@ export class PixiRoomEngine {
         walkFrame: 0,
         walkFrameTimer: 0,
         lastSpriteKey: '',
+        pendingKey: '',
         container,
         sprite,
-        badgeText,
+        statusGfx,
+        statusTxt,
         selArrow
       };
+
+      preloadAvatarFrames(av.figure);
 
       container.on('pointertap', (e) => {
         e.stopPropagation();
         this.selectedEntity = { type: 'avatar', id: av.id };
+        // Core Habbo mechanic: clicking another Habbo makes YOUR avatar turn to look at them!
+        const me = this.avatars.get(this.myId);
+        if (me && me.id !== av.id) {
+          const lookDir = deltaToHabboDir(av.x - me.x, av.y - me.y, me.dir);
+          me.headDir = lookDir;
+          if (!me.sitting && !me.laying && (!me.path || !me.path.length)) {
+            me.dir = lookDir;
+          }
+        }
         this.cb.onSelectAvatar?.(av);
       });
 
       this.objectLayer.addChild(container);
       this.avatars.set(av.id, av);
     } else {
+      if (data.figure && data.figure !== av.figure) {
+        preloadAvatarFrames(data.figure);
+      }
       if (typeof data.x === 'number' && typeof data.y === 'number') {
         const curX = Math.round(av.x);
         const curY = Math.round(av.y);
         if (!av.isMe && !data.teleport && (curX !== data.x || curY !== data.y)) {
-          const path = this.findPath(curX, curY, data.x, data.y);
+          const path = this.findPath(curX, curY, data.x, data.y, av.id);
           if (path.length) av.path = path;
           else { av.x = data.x; av.y = data.y; }
         } else if (data.teleport) {
@@ -625,7 +877,7 @@ export class PixiRoomEngine {
       }
       if (data.dir !== undefined) { av.dir = data.dir; av.headDir = data.headDir ?? data.dir; }
       if (data.headDir !== undefined) av.headDir = data.headDir;
-      if (data.waving) av.wavingUntil = this.elapsed + 3.0;
+      if (data.waving) av.wavingUntil = this.elapsed + 3.2;
     }
 
     this._syncAvatarSeatAndTexture(av);
@@ -665,13 +917,18 @@ export class PixiRoomEngine {
       const dy = targetY - av.y;
       if (Math.hypot(dx, dy) < 0.2) continue;
       av.headDir = deltaToHabboDir(dx, dy, av.dir);
-      this._updateAvatarTexture(av);
     }
   }
 
-  isTileWalkable(x, y, isGoal = false) {
+  isTileWalkable(x, y, isGoal = false, moverId = null) {
     const z = this.getTileZ(x, y);
     if (z === null) return false;
+
+    // Avatar blocking check (cannot walk onto another avatar's tile unless allow_walkthrough!)
+    if (this.isAvatarOccupying(x, y, moverId)) {
+      return false;
+    }
+
     const here = this.items.filter(it => it.x === x && it.y === y);
     for (const it of here) {
       const def = FURNI_BY_KEY[it.furni_key];
@@ -683,9 +940,9 @@ export class PixiRoomEngine {
     return true;
   }
 
-  findPath(sx, sy, gx, gy) {
+  findPath(sx, sy, gx, gy, moverId = null) {
     if (sx === gx && sy === gy) return [];
-    if (!this.isTileWalkable(gx, gy, true)) return [];
+    if (!this.isTileWalkable(gx, gy, true, moverId)) return [];
 
     const dirs = [
       [1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1],
@@ -703,9 +960,16 @@ export class PixiRoomEngine {
         const nx = cur.x + dx;
         const ny = cur.y + dy;
         const isGoal = (nx === gx && ny === gy);
-        if (!this.isTileWalkable(nx, ny, isGoal)) continue;
+        if (!this.isTileWalkable(nx, ny, isGoal, moverId)) continue;
         const nextZ = this.getTileZ(nx, ny) ?? 0;
         if (Math.abs(nextZ - curZ) > 1.2) continue;
+
+        // Prevent diagonal corner-cutting between two solid blocked orthogonal tiles!
+        if (dx !== 0 && dy !== 0) {
+          if (!this.isTileWalkable(cur.x + dx, cur.y, false, moverId) && !this.isTileWalkable(cur.x, cur.y + dy, false, moverId)) {
+            continue;
+          }
+        }
 
         const ng = cur.g + cost;
         const key = `${nx},${ny}`;
@@ -714,7 +978,7 @@ export class PixiRoomEngine {
 
         const np = [...cur.path, { x: nx, y: ny }];
         if (isGoal) return np;
-        if (np.length < 48) {
+        if (np.length < 52) {
           open.push({ x: nx, y: ny, g: ng, f: ng + Math.hypot(gx - nx, gy - ny), path: np });
         }
       }
@@ -725,9 +989,10 @@ export class PixiRoomEngine {
   walkMeTo(gx, gy) {
     const me = this.avatars.get(this.myId);
     if (!me) return false;
+    this.pendingAdjacentInteract = null;
     const sx = Math.round(me.x);
     const sy = Math.round(me.y);
-    const path = this.findPath(sx, sy, gx, gy);
+    const path = this.findPath(sx, sy, gx, gy, me.id);
     if (!path.length) return false;
     me.path = path;
     me.sitting = false;
@@ -738,16 +1003,59 @@ export class PixiRoomEngine {
     return true;
   }
 
+  _drawAvatarStatusBubble(av) {
+    const g = av.statusGfx;
+    g.clear();
+    av.statusTxt.text = '';
+
+    if (av.typing) {
+      // Authentic Habbo pixel-art mini white speech bubble with 3 animated bouncing black dots!
+      const bx = 10, by = -96;
+      g.beginFill(0x000000);
+      g.drawRect(bx - 1, by - 1, 24, 14);
+      g.drawRect(bx + 3, by + 13, 3, 2);
+      g.endFill();
+      g.beginFill(0xffffff);
+      g.drawRect(bx, by, 22, 12);
+      g.drawRect(bx + 4, by + 12, 1, 2);
+      g.endFill();
+
+      const activeDot = Math.floor(this.elapsed * 6) % 3;
+      g.beginFill(0x111111);
+      for (let d = 0; d < 3; d++) {
+        const lift = d === activeDot ? -2 : 0;
+        g.drawRect(bx + 4 + d * 6, by + 5 + lift, 3, 3);
+      }
+      g.endFill();
+    } else if (av.idle) {
+      const drift = (this.elapsed * 12) % 10;
+      av.statusTxt.text = 'Zzz';
+      av.statusTxt.x = 12;
+      av.statusTxt.y = -84 - drift;
+      av.statusTxt.alpha = 1 - drift / 14;
+    }
+  }
+
   _tick(dt) {
     this.elapsed += dt;
     this._renderCursorAndGhost();
+    this._animateFurnitureFX();
+
+    const doorX = this.room?.door_x ?? 0;
+    const doorY = this.room?.door_y ?? 5;
 
     for (const av of this.avatars.values()) {
       const isSelected = this.selectedEntity?.type === 'avatar' && this.selectedEntity.id === av.id;
       av.selArrow.visible = isSelected;
-      if (isSelected) av.selArrow.y = Math.sin(this.elapsed * 6) * 3;
+      if (isSelected) av.selArrow.y = Math.round(Math.sin(this.elapsed * 6) * 3);
 
-      av.badgeText.text = av.typing ? '💬 ...' : av.idle ? '💤 Zzz' : '';
+      this._drawAvatarStatusBubble(av);
+
+      // Periodic natural eye blink
+      if (this.elapsed >= av.nextBlinkAt) {
+        av.blinkUntil = this.elapsed + 0.15;
+        av.nextBlinkAt = this.elapsed + 4.5 + Math.random() * 5;
+      }
 
       const isWalking = av.path && av.path.length > 0;
       if (isWalking) {
@@ -755,15 +1063,16 @@ export class PixiRoomEngine {
         const dx = next.x - av.x;
         const dy = next.y - av.y;
         const dist = Math.hypot(dx, dy);
-        const speed = 3.1 * (av.speedMult || 1);
+        // Authentic Habbo walk cadence: 2.65 tiles/sec, 12 FPS 4-frame leg cycle
+        const speed = 2.65 * (av.speedMult || 1);
 
-        const stepDir = deltaToHabboDir(Math.round(next.x) - Math.round(av.x), Math.round(next.y) - Math.round(av.y), av.dir);
+        const stepDir = deltaToHabboDir(next.x - av.x, next.y - av.y, av.dir);
         av.dir = av.moonwalk ? ((stepDir + 4) % 8) : stepDir;
         av.headDir = av.dir;
 
         av.walkFrameTimer += dt * (av.speedMult || 1);
-        if (av.walkFrameTimer >= 0.11) {
-          av.walkFrameTimer = 0;
+        if (av.walkFrameTimer >= 0.085) {
+          av.walkFrameTimer -= 0.085;
           av.walkFrame = (av.walkFrame + 1) % 4;
         }
 
@@ -774,6 +1083,20 @@ export class PixiRoomEngine {
           if (!av.path.length) {
             av.walkFrame = 0;
             this._syncAvatarSeatAndTexture(av);
+
+            // Check if player walked onto doorway exit tile!
+            if (av.isMe && av.x === doorX && av.y === doorY) {
+              this.cb.onDoorExit?.();
+            }
+
+            // Check if player arrived adjacent to a double-clicked Holo-Dice / Samovar!
+            if (av.isMe && this.pendingAdjacentInteract) {
+              const targetItem = this.pendingAdjacentInteract;
+              this.pendingAdjacentInteract = null;
+              av.dir = deltaToHabboDir(targetItem.x - av.x, targetItem.y - av.y, av.dir);
+              av.headDir = av.dir;
+              this.cb.onDoubleClickFurni?.(targetItem);
+            }
           }
         } else {
           av.x += (dx / dist) * speed * dt;
@@ -781,16 +1104,17 @@ export class PixiRoomEngine {
         }
       } else if (av.dancing) {
         av.walkFrameTimer += dt;
-        if (av.walkFrameTimer >= 0.28) {
+        if (av.walkFrameTimer >= 0.22) {
           av.walkFrameTimer = 0;
           av.walkFrame = (av.walkFrame + 1) % 4;
-          av.headDir = (av.dir + (av.walkFrame % 2 === 0 ? 0 : 1)) % 8;
+          av.dir = (av.dir + (av.walkFrame % 2 === 0 ? 1 : 7)) % 8;
+          av.headDir = av.dir;
         }
       }
 
       const gx = Math.round(av.x);
       const gy = Math.round(av.y);
-      const baseZ = this.getTileZ(gx, gy) ?? 0;
+      const smoothBaseZ = isWalking ? this.getSmoothTileZ(av.x, av.y) : (this.getTileZ(gx, gy) ?? 0);
       const seat = !isWalking
         ? this.items.find(it => it.x === gx && it.y === gy && (FURNI_BY_KEY[it.furni_key]?.sittable || FURNI_BY_KEY[it.furni_key]?.layable))
         : null;
@@ -800,8 +1124,8 @@ export class PixiRoomEngine {
         const def = FURNI_BY_KEY[seat.furni_key];
         const validDirs = def?.dirs || [0, 2, 4, 6];
         av.dir = validDirs.includes(seat.rot) ? seat.rot : 2;
-        av.headDir = av.dir;
-        av.z = Math.max(baseZ, Number(seat.z || 0));
+        if (this.elapsed >= av.speakingUntil) av.headDir = av.dir;
+        av.z = Math.max(smoothBaseZ, Number(seat.z || 0));
         if (def?.layable) {
           av.laying = true;
           av.sitting = false;
@@ -812,14 +1136,14 @@ export class PixiRoomEngine {
           yAdjust = -14;
         }
       } else {
-        av.z = baseZ;
+        av.z = smoothBaseZ;
       }
 
       const p = this.tileToScreen(av.x, av.y, av.z);
-      const danceBounce = av.dancing && !isWalking ? Math.round(Math.abs(Math.sin(this.elapsed * 9)) * 4) : 0;
-      // Exact diamond center is (p.x, p.y + TH / 2)
-      av.container.x = Math.round(p.x);
-      av.container.y = Math.round(p.y + TH / 2 + yAdjust - danceBounce);
+      const danceBounce = av.dancing && !isWalking ? Math.round(Math.abs(Math.sin(this.elapsed * 10)) * 3) : 0;
+      // Smooth sub-pixel positioning while walking so glide has zero stair-stepping jitter!
+      av.container.x = isWalking ? p.x : Math.round(p.x);
+      av.container.y = (isWalking ? p.y : Math.round(p.y)) + TH / 2 + yAdjust - danceBounce;
       av.container.zIndex = (av.x + av.y) * 100 + av.z * 15 + 38;
 
       this._updateAvatarTexture(av, isWalking);
@@ -840,24 +1164,31 @@ export class PixiRoomEngine {
     this._updateAvatarTexture(av, av.path?.length > 0);
   }
 
-  async _updateAvatarTexture(av, isWalking = false) {
+  _updateAvatarTexture(av, isWalking = false) {
     const acts = [];
     if (isWalking) acts.push('wlk');
     else if (av.laying) acts.push('lay');
     else if (av.sitting) acts.push('sit');
     else acts.push('std');
 
-    if (!av.laying && (this.elapsed < av.wavingUntil || av.dancing)) acts.push('wav');
+    const isWaving = !av.laying && (this.elapsed < av.wavingUntil || av.dancing);
+    if (isWaving) acts.push('wav');
     if (!av.laying && av.handitem) acts.push(`crr=${av.handitem}`);
 
     const actionStr = acts.join(',');
-    const gesture = av.idle ? 'eyb' : 'sml';
-    const frame = isWalking ? av.walkFrame : undefined;
-    const fig = av.faceless ? av.figure.replace(/hd-\d+-(\d+)/, 'hd-180-$1.fa-1205-62') : av.figure;
+    const isSpeaking = this.elapsed < av.speakingUntil && (Math.floor(this.elapsed * 6) % 2 === 0);
+    const isBlinking = !isSpeaking && (av.idle || this.elapsed < av.blinkUntil);
+    const gesture = isSpeaking ? 'spk' : isBlinking ? 'eyb' : 'sml';
 
+    const frame = isWalking
+      ? av.walkFrame
+      : isWaving
+        ? (Math.floor(this.elapsed * 6) % 2)
+        : undefined;
+
+    const fig = av.faceless ? av.figure.replace(/hd-\d+-(\d+)/, 'hd-180-$1.fa-1205-62') : av.figure;
     const key = `${fig}|${av.dir}|${av.headDir}|${actionStr}|${gesture}|${frame ?? ''}`;
     if (av.lastSpriteKey === key) return;
-    av.lastSpriteKey = key;
 
     const url = getAvatarUrl({
       figure: fig,
@@ -869,10 +1200,24 @@ export class PixiRoomEngine {
       frame
     });
 
-    const tex = await loadPixiTexture(url, 'avatar', av.username);
-    if (!av.container.destroyed && av.lastSpriteKey === key) {
-      av.sprite.texture = tex;
+    // Synchronous zero-stutter swap if already pre-cached!
+    const cached = getCachedTexture(url);
+    if (cached) {
+      av.sprite.texture = cached;
+      av.lastSpriteKey = key;
+      av.pendingKey = '';
+      return;
     }
+
+    if (av.pendingKey === key) return;
+    av.pendingKey = key;
+    loadPixiTexture(url, 'avatar', av.username).then(tex => {
+      if (!av.container.destroyed && av.pendingKey === key) {
+        av.sprite.texture = tex;
+        av.lastSpriteKey = key;
+        av.pendingKey = '';
+      }
+    });
   }
 
   _renderCursorAndGhost() {
@@ -884,9 +1229,17 @@ export class PixiRoomEngine {
 
     const { x, y, z } = this.hoverTile;
     const p = this.tileToScreen(x, y, z);
-    const cursorColor = this.placementMode || this.movingFurni ? 0x64f58d : 0xffffff;
+    const activeFurniKey = this.placementMode?.furniKey || this.movingFurni?.furni_key;
 
-    this.cursorLayer.lineStyle(4, 0x000000, 0.75);
+    let cursorColor = 0xffffff;
+    let validPlace = true;
+    if (activeFurniKey) {
+      const check = this.validateFurniPlacement(activeFurniKey, x, y, this.movingFurni?.id);
+      validPlace = check.ok;
+      cursorColor = check.ok ? 0x4ade80 : 0xef4444; // Green if valid, Red if doorway/avatar/non-stackable!
+    }
+
+    this.cursorLayer.lineStyle(4, 0x000000, 0.78);
     this.cursorLayer.moveTo(p.x, p.y);
     this.cursorLayer.lineTo(p.x + TW / 2, p.y + TH / 2);
     this.cursorLayer.lineTo(p.x, p.y + TH);
@@ -900,7 +1253,6 @@ export class PixiRoomEngine {
     this.cursorLayer.lineTo(p.x - TW / 2, p.y + TH / 2);
     this.cursorLayer.closePath();
 
-    const activeFurniKey = this.placementMode?.furniKey || this.movingFurni?.furni_key;
     const activeRot = this.placementMode?.rot ?? this.movingFurni?.rot ?? 2;
     if (activeFurniKey) {
       const stackZ = this.computeStackZ(x, y, this.movingFurni?.id);
@@ -908,10 +1260,11 @@ export class PixiRoomEngine {
       if (!this.ghostSprite) {
         this.ghostSprite = new PIXI.Sprite();
         this.ghostSprite.anchor.set(0.5, 0.92);
-        this.ghostSprite.alpha = 0.75;
         this.ghostLayer.addChild(this.ghostSprite);
       }
       this.ghostSprite.visible = true;
+      this.ghostSprite.alpha = validPlace ? 0.78 : 0.45;
+      this.ghostSprite.tint = validPlace ? 0xffffff : 0xff6b6b;
       this.ghostSprite.x = Math.round(sp.x);
       this.ghostSprite.y = Math.round(sp.y + TH * 0.82);
 
@@ -994,11 +1347,21 @@ export class PixiRoomEngine {
           return;
         }
         if (this.placementMode) {
+          const check = this.validateFurniPlacement(this.placementMode.furniKey, tile.x, tile.y);
+          if (!check.ok) {
+            this.cb.onBlockedPlacement?.(check.reason);
+            return;
+          }
           const stackZ = this.computeStackZ(tile.x, tile.y);
           this.cb.onPlaceFurni?.(this.placementMode, tile.x, tile.y, stackZ);
           return;
         }
         if (this.movingFurni) {
+          const check = this.validateFurniPlacement(this.movingFurni.furni_key, tile.x, tile.y, this.movingFurni.id);
+          if (!check.ok) {
+            this.cb.onBlockedPlacement?.(check.reason);
+            return;
+          }
           const stackZ = this.computeStackZ(tile.x, tile.y, this.movingFurni.id);
           this.cb.onMoveFurni?.(this.movingFurni, tile.x, tile.y, stackZ, this.movingFurni.rot);
           this.movingFurni = null;
