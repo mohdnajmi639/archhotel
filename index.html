@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arch Hotel V7 — Habbo Retro Community (Nitro HTML5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Ubuntu:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/nitro-illumina.css" />
+  <link rel="stylesheet" href="./styles/turbo-cms.css" />
+
+  <!-- ES Module Import Map: Runs React 18 + PixiJS 7 + Supabase v2 directly in the browser (and builds via Vite!) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+        "htm": "https://esm.sh/htm@3.1.1",
+        "pixi.js": "https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.mjs",
+        "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.47.10"
+      }
+    }
+  </script>
+</head>
+<body style="margin:0;background:#0b0d12;overflow:hidden;">
+  <div id="root"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

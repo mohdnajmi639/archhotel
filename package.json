@@ -1,0 +1,26 @@
+{
+  "name": "archhotel-nitro-peace-v7",
+  "version": "7.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Authentic Habbo Retro Hotel (Nitro-React + PixiJS + Illumina UI + Peace V7 Turbo-Web CMS) powered by Supabase",
+  "scripts": {
+    "start": "python3 server.py 8080",
+    "dev": "vite --port 8080",
+    "build": "vite build",
+    "preview": "vite preview --port 8080"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.47.10",
+    "htm": "^3.1.1",
+    "pixi.js": "^7.4.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

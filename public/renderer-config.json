@@ -1,0 +1,8 @@
+{
+  "socket.url": "wss://qltrqtcljiqscjlraxed.supabase.co/realtime/v1/websocket",
+  "asset.url": "https://qltrqtcljiqscjlraxed.supabase.co/functions/v1/habbo-imager",
+  "image.library.url": "https://images.habbo.com/c_images/",
+  "hof.furni.url": "https://images.habbo.com/c_images/hof_furni/",
+  "imager.avatar.url": "https://www.habbo.com/habbo-imaging/avatarimage",
+  "emulator.name": "Arcturus Morningstar 3.8.0-NITRO"
+}
