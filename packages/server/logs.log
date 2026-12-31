@@ -1,0 +1,30 @@
+{"level":"verbose","message":"Initializing models..."}
+{"level":"verbose","message":"Synchronizing database..."}
+{"level":"verbose","message":"Initializing models..."}
+{"level":"verbose","message":"Synchronizing database..."}
+{"level":"verbose","message":"Creating server token..."}
+{"level":"verbose","message":"Seeding achievements..."}
+{"level":"verbose","message":"Seeding hotel settings..."}
+{"level":"verbose","message":"Loading models..."}
+{"level":"verbose","message":"Loading room servers..."}
+{"level":"info","message":"Spawning room server process at localhost:8082."}
+{"level":"verbose","message":"Initializing models..."}
+{"level":"verbose","message":"Creating server token..."}
+{"level":"verbose","message":"Loading models..."}
+{"level":"verbose","message":"Loading room servers..."}
+{"level":"info","message":"Spawning room server process at localhost:8082."}
+{"level":"verbose","message":"Waiting for user Admin to send ready message."}
+{"level":"verbose","message":"Waiting for user Admin to send ready message."}
+{"level":"verbose","message":"Waiting for user Admin to send ready message."}
+{"level":"verbose","message":"Waiting for user Admin to send ready message."}
+{"level":"verbose","message":"Waiting for user Admin to send ready message."}
+{"level":"verbose","message":"Waiting for user Admin to send ready message."}
+{"level":"verbose","message":"Initializing models..."}
+{"level":"verbose","message":"Creating server token..."}
+{"level":"verbose","message":"Loading models..."}
+{"level":"verbose","message":"Loading room servers..."}
+{"level":"info","message":"Spawning room server process at localhost:8082."}
+{"level":"verbose","message":"Waiting for user Admin to send ready message."}
+{"level":"verbose","message":"Waiting for user Admin to send ready message."}
+{"level":"verbose","message":"Waiting for user Admin to send ready message."}
+{"level":"verbose","message":"Waiting for user Admin to send ready message."}

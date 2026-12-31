@@ -1,26 +1,14 @@
 {
-  "name": "archhotel-nitro-peace-v7",
-  "version": "7.0.0",
-  "private": true,
-  "type": "module",
-  "description": "Authentic Habbo Retro Hotel (Nitro-React + PixiJS + Illumina UI + Peace V7 Turbo-Web CMS) powered by Supabase",
-  "scripts": {
-    "start": "python3 server.py 8080",
-    "dev": "vite --port 8080",
-    "build": "vite build",
-    "preview": "vite preview --port 8080"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.47.10",
-    "htm": "^3.1.1",
-    "pixi.js": "^7.4.2",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "typescript": "^5.7.2",
-    "vite": "^6.0.5"
-  }
+    "name": "pixel63-tidb-hotel",
+    "private": true,
+    "scripts": {
+        "setup:tidb": "node scripts/setup-tidb.mjs",
+        "start": "node scripts/start-hotel.mjs",
+        "build:events": "npm --prefix packages/events run generate",
+        "build:shared": "npm --prefix packages/shared run build",
+        "build:game": "NODE_ENV=development npm --prefix packages/game run build && NODE_ENV=development npm --prefix packages/game run build:lib",
+        "build:web": "npm --prefix packages/web run build",
+        "build:server": "npm --prefix packages/server run build",
+        "build": "npm run build:events && npm run build:shared && npm run build:game && npm run build:web && npm run build:server"
+    }
 }

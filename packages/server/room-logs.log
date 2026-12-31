@@ -1,0 +1,505 @@
+{"level":"verbose","message":"Refreshed hotel settings from the database."}
+{"level":"verbose","message":"Listening to websocket connections on port 8082."}
+{"level":"verbose","message":"Refreshed hotel settings from the database."}
+{"level":"info","message":"Room server has started."}
+{"level":"verbose","message":"Refreshed hotel settings from the database."}
+{"level":"verbose","message":"Listening to websocket connections on port 8082."}
+{"level":"verbose","message":"Refreshed hotel settings from the database."}
+{"level":"info","message":"Room server has started."}
+{"level":"info","message":"Room server is connected with the game server."}
+{"level":"verbose","message":"Received server message ServerLoadRoomData"}
+{"level":"verbose","message":"Received server message ServerAddUserToRoomData"}
+{"level":"info","message":"Connected with user Admin for room id 09b1c009-ad83-420e-af55-6c05e7def87c."}
+{"level":"verbose","message":"Received user message from Admin: UserReadyData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomReadyData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: UpdateRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: UpdateRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: UpdateRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"info","message":"User Admin disconnected."}
+{"level":"verbose","message":"Unloading room 09b1c009-ad83-420e-af55-6c05e7def87c"}
+{"level":"verbose","message":"Received server message ServerRemoveUserFromRoomData"}
+{"level":"warn","message":"User to disconnect is not connected."}
+{"level":"verbose","message":"Received server message ServerLoadRoomData"}
+{"level":"verbose","message":"Received server message ServerAddUserToRoomData"}
+{"level":"info","message":"Connected with user Admin for room id 09b1c009-ad83-420e-af55-6c05e7def87c."}
+{"level":"verbose","message":"Received user message from Admin: UserReadyData"}
+{"level":"verbose","message":"Received user message from Admin: RoomReadyData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"info","message":"User Admin disconnected."}
+{"level":"verbose","message":"Unloading room 09b1c009-ad83-420e-af55-6c05e7def87c"}
+{"level":"verbose","message":"Received server message ServerRemoveUserFromRoomData"}
+{"level":"warn","message":"User to disconnect is not connected."}
+{"level":"verbose","message":"Received server message ServerLoadRoomData"}
+{"level":"verbose","message":"Received server message ServerAddUserToRoomData"}
+{"level":"info","message":"Connected with user Admin for room id 09b1c009-ad83-420e-af55-6c05e7def87c."}
+{"level":"verbose","message":"Received user message from Admin: UserReadyData"}
+{"level":"verbose","message":"Received user message from Admin: RoomReadyData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: UpdateRoomInformationData"}
+{"level":"verbose","message":"Received user message from Admin: UpdateRoomInformationData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received server message ServerRemoveUserFromRoomData"}
+{"level":"info","message":"User Admin disconnected."}
+{"level":"verbose","message":"Unloading room 09b1c009-ad83-420e-af55-6c05e7def87c"}
+{"level":"verbose","message":"Received server message ServerLoadRoomData"}
+{"level":"verbose","message":"Received server message ServerAddUserToRoomData"}
+{"level":"info","message":"Connected with user Admin for room id 09b1c009-ad83-420e-af55-6c05e7def87c."}
+{"level":"verbose","message":"Received user message from Admin: UserReadyData"}
+{"level":"verbose","message":"Received user message from Admin: RoomReadyData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Refreshed hotel settings from the database."}
+{"level":"verbose","message":"Listening to websocket connections on port 8082."}
+{"level":"verbose","message":"Refreshed hotel settings from the database."}
+{"level":"info","message":"Room server has started."}
+{"level":"info","message":"Room server is connected with the game server."}
+{"level":"verbose","message":"Received server message ServerLoadRoomData"}
+{"level":"verbose","message":"Received server message ServerAddUserToRoomData"}
+{"level":"info","message":"Connected with user Admin for room id 09b1c009-ad83-420e-af55-6c05e7def87c."}
+{"level":"verbose","message":"Received user message from Admin: UserReadyData"}
+{"level":"verbose","message":"Received user message from Admin: RoomReadyData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"info","message":"User Admin disconnected."}
+{"level":"verbose","message":"Unloading room 09b1c009-ad83-420e-af55-6c05e7def87c"}
+{"level":"verbose","message":"Received server message ServerRemoveUserFromRoomData"}
+{"level":"warn","message":"User to disconnect is not connected."}
+{"level":"verbose","message":"Received server message ServerLoadRoomData"}
+{"level":"verbose","message":"Received server message ServerAddUserToRoomData"}
+{"level":"info","message":"Connected with user Admin for room id 09b1c009-ad83-420e-af55-6c05e7def87c."}
+{"level":"verbose","message":"Received user message from Admin: UserReadyData"}
+{"level":"verbose","message":"Received user message from Admin: RoomReadyData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"info","message":"User Admin disconnected."}
+{"level":"verbose","message":"Unloading room 09b1c009-ad83-420e-af55-6c05e7def87c"}
+{"level":"verbose","message":"Received server message ServerRemoveUserFromRoomData"}
+{"level":"warn","message":"User to disconnect is not connected."}
+{"level":"verbose","message":"Received server message ServerLoadRoomData"}
+{"level":"verbose","message":"Received server message ServerAddUserToRoomData"}
+{"level":"info","message":"Connected with user Admin for room id 09b1c009-ad83-420e-af55-6c05e7def87c."}
+{"level":"verbose","message":"Received user message from Admin: UserReadyData"}
+{"level":"verbose","message":"Received user message from Admin: RoomReadyData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received server message ServerRemoveUserFromRoomData"}
+{"level":"info","message":"User Admin disconnected."}
+{"level":"verbose","message":"Unloading room 09b1c009-ad83-420e-af55-6c05e7def87c"}
+{"level":"verbose","message":"Received server message ServerLoadRoomData"}
+{"level":"verbose","message":"Received server message ServerAddUserToRoomData"}
+{"level":"info","message":"Connected with user Admin for room id 09b1c009-ad83-420e-af55-6c05e7def87c."}
+{"level":"verbose","message":"Received user message from Admin: UserReadyData"}
+{"level":"verbose","message":"Received user message from Admin: RoomReadyData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: UpdateRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: UpdateRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: UpdateRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: UpdateRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received server message ServerUserUpdatedData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: PlaceRoomFurnitureData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: PingData"}
+{"level":"verbose","message":"Received user message from Admin: RoomClickData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomUserWalkData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"verbose","message":"Received user message from Admin: SendRoomChatMessageData"}
+{"level":"verbose","message":"Received user message from Admin: SetRoomChatTypingData"}
+{"level":"info","message":"User Admin disconnected."}
+{"level":"verbose","message":"Unloading room 09b1c009-ad83-420e-af55-6c05e7def87c"}
+{"level":"verbose","message":"Received server message ServerRemoveUserFromRoomData"}
+{"level":"warn","message":"User to disconnect is not connected."}

@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+message ShopPurchaseData {
+    bool success = 1;
+    uint32 quantity = 2;
+    string item_id = 3;
+}

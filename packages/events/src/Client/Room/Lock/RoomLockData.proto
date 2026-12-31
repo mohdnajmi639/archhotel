@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+message RoomLockData {
+    string room_id = 1;
+    string room_name = 2;
+    string room_lock = 3;
+}

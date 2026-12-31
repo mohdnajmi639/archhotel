@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+import "Client/Furniture/Trax/Song/FurnitureTraxSlotData.proto";
+
+message FurnitureTraxChannelData {
+    repeated FurnitureTraxSlotData slots = 1;
+}

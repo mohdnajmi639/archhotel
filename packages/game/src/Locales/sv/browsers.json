@@ -1,0 +1,87 @@
+{
+    "furniture": {
+        "animation": "Animation:",
+        "frame": "Bildruta:",
+        "type": "Typ",
+        "name": "Namn",
+        "custom_params": "Egna parametrar",
+        "columns": {
+            "type": "Typ",
+            "name": "Namn",
+            "color": "Färg"
+        }
+    },
+    "badge": {
+        "id": "ID",
+        "image": "Bild",
+        "name": "Namn",
+        "columns": {
+            "badge": "Märke",
+            "id": "ID",
+            "image": "Bild",
+            "name": "Namn",
+            "description": "Beskrivning"
+        }
+    },
+    "pet": {
+        "id": "ID",
+        "type": "Typ",
+        "breed": "Ras",
+        "columns": {
+            "image": "Bild",
+            "type": "Typ",
+            "breed": "Ras",
+            "palettes": "Paletter"
+        }
+    },
+    "reception": {
+        "layouts": {
+            "name": "Layoutnamn",
+            "set_active": "Aktivera",
+            "current_layout": "Aktiv layout",
+            "edit": "Redigera",
+            "columns": {
+                "preview": "Förhandsvisning",
+                "name": "Namn",
+                "active": "Aktiv"
+            },
+            "editor": {
+                "create_title": "Skapa receptionslayout",
+                "edit_title": "Redigera receptionslayout",
+                "name": "Namn",
+                "left_image": "Vänster bild",
+                "right_image": "Höger bild",
+                "gradient_image": "Gradientbild",
+                "logo_image": "Logotypbild",
+                "select_image": "Välj en bild",
+                "create": "Skapa layout",
+                "update": "Uppdatera layout"
+            }
+        },
+        "promotions": {
+            "search": "Sök kampanjer...",
+            "empty": "Inga kampanjer hittades.",
+            "active": "Aktiv",
+            "inactive": "Inaktiv",
+            "columns": {
+                "title": "Titel",
+                "active": "Aktiv"
+            },
+            "editor": {
+                "create_title": "Skapa receptionskampanj",
+                "edit_title": "Redigera receptionskampanj",
+                "title": "Titel",
+                "description": "Beskrivning",
+                "image": "Bild",
+                "button_text": "Knapptext",
+                "url": "URL",
+                "active": "Aktiv",
+                "sort": "Sorteringsordning",
+                "select_image": "Välj en bild",
+                "no_image": "Ingen bild",
+                "create": "Skapa kampanj",
+                "update": "Uppdatera kampanj"
+            }
+        }
+    }
+}

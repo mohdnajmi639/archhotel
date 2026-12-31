@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+import "Client/Furniture/FurnitureData.proto";
+
+message UserInventorySoundSetsData {
+    repeated FurnitureData sets = 1;
+}

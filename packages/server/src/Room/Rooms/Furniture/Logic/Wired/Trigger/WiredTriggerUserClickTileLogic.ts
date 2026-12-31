@@ -1,0 +1,25 @@
+import RoomFurniture from "../../../RoomFurniture";
+import WiredTriggerLogic from "../WiredTriggerLogic";
+import RoomUser from "../../../../Users/RoomUser";
+import { RoomPositionData, RoomPositionOffsetData } from "@pixel63/events";
+import { WiredTriggerOptions } from "../WiredLogic";
+
+export default class WiredTriggerUserClickTileLogic extends WiredTriggerLogic {
+    constructor(roomFurniture: RoomFurniture) {
+        super(roomFurniture);
+    }
+    
+    public async handleUserClicksTile(roomUser: RoomUser, position: RoomPositionData): Promise<void> {
+        this.handleExecution({ roomUser }, position);
+    }
+
+    public shouldTrigger(options?: WiredTriggerOptions, position?: RoomPositionData): boolean {
+        const furnitureSelection = this.getFurnitureSelection();
+
+        if(furnitureSelection.some((roomFurniture) => roomFurniture.isPositionInside(RoomPositionOffsetData.fromJSON(position)))) {
+                return true;
+        }
+
+        return false;
+    }
+}

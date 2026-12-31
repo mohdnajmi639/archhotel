@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+import "Client/Furniture/FurnitureData.proto";
+
+message FurnitureCrackableRewardData {
+    string id = 1;
+    uint32 chance = 2;
+    FurnitureData furniture = 3;
+}

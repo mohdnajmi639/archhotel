@@ -1,0 +1,48 @@
+import RoomFurniture from "../../../RoomFurniture";
+import { WiredTriggerOptions } from "../WiredLogic";
+import WiredActionLogic from "../WiredActionLogic";
+import { RoomPositionOffsetData } from "@pixel63/events";
+
+export default class WiredActionCallStacksLogic extends WiredActionLogic {
+    constructor(roomFurniture: RoomFurniture) {
+        super(roomFurniture);
+    }
+
+    public async handleAction(options?: WiredTriggerOptions): Promise<void> {
+        const furnitureSelection = this.getFurnitureSelection();
+
+        let executedStacks: RoomPositionOffsetData[] = [];
+
+        for(const roomFurniture of furnitureSelection) {
+            if(executedStacks.some((executedStack) => executedStack.row === roomFurniture.model.position.row && executedStack.column === roomFurniture.model.position.column)) {
+                continue;
+            }
+
+            if(this.roomFurniture.model.position.row === roomFurniture.model.position.row && this.roomFurniture.model.position.column === roomFurniture.model.position.column) {
+                continue;
+            }
+
+            executedStacks.push(RoomPositionOffsetData.create({
+                row: roomFurniture.model.position.row,
+                column: roomFurniture.model.position.column,
+            }));
+
+            const wiredStackFurniture = this.roomFurniture.room.furnitures.filter((furniture) =>
+                furniture.model.position.row === roomFurniture.model.position.row
+                && furniture.model.position.column === roomFurniture.model.position.column
+            );
+    
+            const wiredStackActionFurniture = wiredStackFurniture.filter((furniture) => furniture.logic instanceof WiredActionLogic);
+    
+            Promise.all(wiredStackActionFurniture.map(async (furniture) => {
+                const logic = furniture.logic as WiredActionLogic;
+    
+                await logic.handleAction?.(options);
+            })).catch(console.error);
+        }
+
+        if(executedStacks.length) {
+            await this.setActive();
+        }
+    }
+}

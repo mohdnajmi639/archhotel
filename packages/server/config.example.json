@@ -1,0 +1,62 @@
+{
+    "port": 8081,
+    
+    "authentication": {
+        "useAccessTokens": true
+    },
+
+    "assets": {
+        "externalUrl": "https://pixel63.muff1n-pixel.org/game/assets/assets.zip",
+        "path": "../../assets",
+        "paths": {
+            "reception": {
+                "backgrounds": "../../assets/reception/backgrounds/"
+            }
+        }
+    },
+
+    "shop": {
+        "features": {
+            "path": "../../assets/shop/features/generated/"
+        }
+    },
+
+    "camera": {
+        "path": "../../assets/room/photos/generated/"
+    },
+    
+    "database": {
+        "dialect": "mysql",
+        "database": "hotel",
+        "username": "root",
+        "password": "",
+        "host": "gateway01.ap-southeast-1.prod.aws.tidbcloud.com",
+        "port": 4000,
+        "ssl": true
+    },
+
+    "rooms": {
+        "allocatedRoomServers": [
+            {
+                "public": {
+                    "host": "localhost",
+                    "port": 8082,
+                    "secure": false
+                },
+                "local": {
+                    "host": "localhost",
+                    "port": 8082,
+                    "secure": false
+                }
+            }
+        ],
+        
+        "automaticallySpawnRoomServers": true,
+        "automaticRoomServerPortAllocations": [
+            {
+                "host": "localhost",
+                "port": 8082
+            }
+        ]
+    }
+}

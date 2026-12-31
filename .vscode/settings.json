@@ -1,7 +1,20 @@
 {
-    "python.testing.pytestArgs": [
-        "."
+    "liveServer.settings.fullReload": true,
+    "liveServer.settings.ignoreFiles":[
+        ".vscode/**",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.ts",
+        "packages/**",
+        "utils/**",
+        "node_modules/**",
+        "assets/**",
     ],
-    "python.testing.unittestEnabled": false,
-    "python.testing.pytestEnabled": true
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+    }
 }

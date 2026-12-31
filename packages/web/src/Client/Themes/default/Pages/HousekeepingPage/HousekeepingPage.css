@@ -1,0 +1,152 @@
+.hkPage {
+    margin-top: 16px;
+    margin-bottom: 32px;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.hkStats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.hkStatCard {
+    background: #ffffff;
+    border: 1px solid #afafaf;
+    border-radius: 6px;
+    padding: 10px 12px;
+    box-shadow: 0 2px 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.hkStatLabel {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.5px;
+}
+
+.hkStatValue {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1d4ed8;
+    margin-top: 4px;
+}
+
+.hkTabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.hkTabBtn {
+    background: #e2e8f0;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.hkTabBtn.active {
+    background: #2767a7;
+    border-color: #1a4977;
+    color: #ffffff;
+}
+
+.hkBody {
+    padding: 10px;
+}
+
+.hkNotice {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1e3a8a;
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.hkTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.hkTable th,
+.hkTable td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.hkTable th {
+    background: #f1f5f9;
+    font-weight: bold;
+    color: #334155;
+}
+
+.hkFormGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.hkField {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hkField label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #475569;
+}
+
+.hkField input,
+.hkField textarea,
+.hkField select {
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 12px;
+    font-family: inherit;
+}
+
+.hkBtn {
+    background: #2767a7;
+    color: #ffffff;
+    border: 1px solid #1a4977;
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.hkBtn.green {
+    background: #2bb500;
+    border-color: #1e7e00;
+}
+
+.hkBtn.red {
+    background: #d64242;
+    border-color: #9e2a2a;
+}
+
+.hkBadge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    margin-right: 4px;
+}

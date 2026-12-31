@@ -1,5 +1,13 @@
-# Ignore sprite cache & node_modules
-.cache/
 node_modules/
-dist/
+.runtime/
+assets/
+bin/
+build/
+packages/*/build/
+packages/*/node_modules/
+packages/*/config.json
+utils/*/build/
+utils/*/node_modules/
+.parcel-cache/
 .env
+.DS_Store

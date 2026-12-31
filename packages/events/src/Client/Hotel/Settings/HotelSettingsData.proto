@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+import "Client/Hotel/Settings/HotelSettingData.proto";
+
+message HotelSettingsData {
+    repeated HotelSettingData settings = 1;
+}

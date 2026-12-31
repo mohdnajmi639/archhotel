@@ -1,0 +1,12 @@
+{
+    "join": "Join",
+    "earnings": "Earnings",
+    "discord": "Discord",
+    "log_out": "Log out",
+
+    "settings": {
+        "title": "Settings",
+        "audio_settings": "Audio Settings",
+        "game_settings": "Game Settings"
+    }
+}

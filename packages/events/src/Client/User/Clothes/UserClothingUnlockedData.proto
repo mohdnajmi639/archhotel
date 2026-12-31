@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+import "Client/Furniture/FurnitureData.proto";
+
+message UserClothingUnlockedData {
+    FurnitureData furniture = 1;
+}

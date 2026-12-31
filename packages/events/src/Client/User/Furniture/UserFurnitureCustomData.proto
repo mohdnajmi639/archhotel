@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+import "Client/Figure/FigureConfigurationData.proto";
+
+import "Client/User/Furniture/Data/UserFurnitureMoodlightData.proto";
+import "Client/User/Furniture/Data/UserFurnitureTonerData.proto";
+import "Client/User/Furniture/Data/UserFurnitureBackgroundData.proto";
+import "Client/User/Furniture/Data/UserFurnitureStickyData.proto";
+import "Client/User/Furniture/Data/UserFurnitureTrophyData.proto";
+import "Client/User/Furniture/Data/UserFurnitureTeleportData.proto";
+import "Client/User/Furniture/Data/UserFurnitureCrackableData.proto";
+import "Client/User/Furniture/Data/UserFurnitureGameTimerData.proto";
+import "Client/User/Furniture/Data/UserFurnitureStackHelperData.proto";
+import "Client/User/Furniture/Data/UserFurnitureMannequinData.proto";
+import "Client/User/Furniture/Data/UserFurnitureTraxData.proto";
+import "Client/User/Furniture/Data/UserFurnitureTraxSongDiskData.proto";
+import "Client/User/Furniture/Data/UserFurnitureExternalImageData.proto";
+import "Client/User/Furniture/Data/UserFurnitureGiftData.proto";
+
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonDelayData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonFurniSelectionData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonFurniStateData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonUserMessageData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonBotData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonMovementData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonDirectionData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonDirectionsData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonClockData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonScoreData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonTeamData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonAltitudeData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonToggleData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonFreezeData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonHanditemData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonLogData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonClickConfigurationData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonTimeData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonTriggerFilterData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonTriggerStateData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonUserSpecifierData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonFurnitureInside.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonTriggererData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonUserTriggererData.proto";
+
+message UserFurnitureCustomData {
+    message UserFurnitreCustomCommonData {
+        WiredCommonDelayData delay = 1;
+        WiredCommonFurniSelectionData furniture_selection = 2;
+        WiredCommonFurniStateData furniture_state = 3;
+
+        WiredCommonUserMessageData user_message = 7;
+        
+        FigureConfigurationData figure_configuration = 4;
+        FigureConfigurationData male_figure_configuration = 5;
+        FigureConfigurationData female_figure_configuration = 6;
+
+        WiredCommonBotData bot = 8;
+        WiredCommonMovementData movement = 9;
+        WiredCommonDirectionData direction = 10;
+        WiredCommonDirectionsData directions = 51;
+        WiredCommonClockData clock = 11;
+        WiredCommonScoreData score = 12;
+        WiredCommonTeamData team = 13;
+        WiredCommonAltitudeData altitude = 14;
+        WiredCommonToggleData toggle = 15;
+        WiredCommonFreezeData freeze = 16;
+        WiredCommonHanditemData handitem = 17;
+        WiredCommonLogData log = 18;
+        WiredCommonClickConfigurationData click_configuration = 19;
+        WiredCommonTimeData time = 20;
+        WiredCommonTriggerFilterData trigger_filter = 21;
+        WiredCommonTriggerStateData trigger_state = 22;
+        WiredCommonUserSpecifierData user_specifier = 23;
+        WiredCommonFurnitureInside furniture_inside = 49;
+        WiredCommonTriggererData triggerer = 50;
+        WiredCommonUserTriggererData user_triggerer = 52;
+    }
+
+    UserFurnitreCustomCommonData common = 100;
+
+    oneof data {
+        UserFurnitureMoodlightData moodlight = 1;
+        UserFurnitureTonerData toner = 2;
+        UserFurnitureBackgroundData background = 3;
+        UserFurnitureStickyData sticky = 4;
+        UserFurnitureTrophyData trophy = 5;
+        UserFurnitureGiftData gift = 52;
+
+        UserFurnitureTeleportData teleport = 14;
+        UserFurnitureCrackableData crackable = 15;
+
+        UserFurnitureGameTimerData game_timer = 16;
+        
+        UserFurnitureStackHelperData stack_helper = 17;
+
+        UserFurnitureMannequinData mannequin = 18;
+
+        UserFurnitureTraxData trax = 19;
+        UserFurnitureTraxSongDiskData trax_song_disk = 20;
+
+        UserFurnitureExternalImageData external_image = 50;
+    }
+}

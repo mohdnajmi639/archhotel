@@ -1,0 +1,87 @@
+{
+    "furniture": {
+        "animation": "Animation:",
+        "frame": "Frame:",
+        "type": "Type",
+        "name": "Name",
+        "custom_params": "Custom params",
+        "columns": {
+            "type": "Type",
+            "name": "Name",
+            "color": "Color"
+        }
+    },
+    "badge": {
+        "id": "ID",
+        "image": "Image",
+        "name": "Name",
+        "columns": {
+            "badge": "Badge",
+            "id": "ID",
+            "image": "Image",
+            "name": "Name",
+            "description": "Description"
+        }
+    },
+    "pet": {
+        "id": "ID",
+        "type": "Type",
+        "breed": "Breed",
+        "columns": {
+            "image": "Image",
+            "type": "Type",
+            "breed": "Breed",
+            "palettes": "Palettes"
+        }
+    },
+    "reception": {
+        "layouts": {
+            "name": "Search for a layout name...",
+            "set_active": "Set active",
+            "current_layout": "Active layout",
+            "edit": "Edit",
+            "columns": {
+                "preview": "Preview",
+                "name": "Name",
+                "active": "Active"
+            },
+            "editor": {
+                "create_title": "Create reception layout",
+                "edit_title": "Edit reception layout",
+                "name": "Name",
+                "left_image": "Left image",
+                "right_image": "Right image",
+                "gradient_image": "Gradient image",
+                "logo_image": "Logo image",
+                "select_image": "Select an image",
+                "create": "Create layout",
+                "update": "Update layout"
+            }
+        },
+        "promotions": {
+            "search": "Search promotions...",
+            "empty": "No promotions found.",
+            "active": "Active",
+            "inactive": "Inactive",
+            "columns": {
+                "title": "Title",
+                "active": "Active"
+            },
+            "editor": {
+                "create_title": "Create reception promotion",
+                "edit_title": "Edit reception promotion",
+                "title": "Title",
+                "description": "Description",
+                "image": "Image",
+                "button_text": "Button text",
+                "url": "URL",
+                "active": "Active",
+                "sort": "Sort order",
+                "select_image": "Select an image",
+                "no_image": "No image",
+                "create": "Create promotion",
+                "update": "Update promotion"
+            }
+        }
+    }
+}

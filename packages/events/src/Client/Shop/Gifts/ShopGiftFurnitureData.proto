@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+import "Client/Furniture/FurnitureData.proto";
+
+message ShopGiftFurnitureData {
+    repeated FurnitureData furniture = 1;
+}

@@ -1,0 +1,13 @@
+{
+    "join": "Gå med",
+    "earnings": "Intäkter",
+    "discord": "Discord",
+
+    "log_out": "Logga ut",
+
+    "settings": {
+        "title": "Inställningar",
+        "audio_settings": "Ljud Inställningar",
+        "game_settings": "Spel Inställningar"
+    }
+}

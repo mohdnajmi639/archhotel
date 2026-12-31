@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+import "Client/Groups/Members/GroupMemberData.proto";
+
+message UserGroupData {
+    string group_id = 1;
+
+    optional GroupMemberData member = 2;
+}

@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+import "Client/Room/RoomPositionData.proto";
+
+import "Client/User/UserNameData.proto";
+
+import "Client/User/Furniture/UserFurnitureAnimationTag.proto";
+import "Client/User/Furniture/UserFurnitureColorTag.proto";
+import "Client/User/Furniture/UserFurnitureCustomData.proto";
+
+message UserFurnitureData {
+    string id = 1;
+    string user_id = 2;
+
+    string furniture_id = 3;
+
+    RoomPositionData position = 4;
+    optional uint32 direction = 5;
+
+    int32 animation = 6;
+    repeated UserFurnitureAnimationTag animation_tags = 9;
+
+    repeated UserFurnitureColorTag color_tags = 13;
+
+    optional string color = 7;
+
+    UserFurnitureCustomData data = 8;
+
+    optional UserNameData user = 10;
+
+    optional string name = 11;
+    optional string description = 12;
+}
+

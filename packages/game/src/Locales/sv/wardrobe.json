@@ -1,0 +1,20 @@
+{
+    "wardrobe": "Garderob",
+    "subject_wardrobe": "{{subject}} Garderob",
+    "save_my_looks": "Spara min stil",
+    "my_wardrobe": "Min garderob",
+
+    "avatar_effects": "Avatareffekter",
+    "no_content": "Inget innehåll!",
+    "no_effects": "Du äger inga avatareffekter!",
+    "new_wardrobe_addition": "Nytt tillskott till garderoben!",
+    "clothing_item_received": "Du har fått klädesplagget '{{item}}'!",
+    "explore_new_looks": "Utforska nya stilar med det här plagget i din garderob.",
+    "cancel": "Avbryt",
+    "open_wardrobe": "Öppna garderoben",
+
+    "hot_looks": {
+        "title": "Heta blickar från hotellet!",
+        "description": "Välj och vraka bland en av de heta lookerna från hotellet!"
+    }
+}

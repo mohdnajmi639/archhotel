@@ -1,0 +1,29 @@
+{
+    "port": 8080,
+    "assets": "../../assets/",
+    "static": "../../build/",
+
+    "database": {
+        "dialect": "mysql",
+        "database": "hotel",
+        "username": "root",
+        "password": "",
+        "host": "gateway01.ap-southeast-1.prod.aws.tidbcloud.com",
+        "port": 4000,
+        "ssl": true
+    },
+
+    "public": {
+        "server": {
+            "secure": false,
+            "hostname": "localhost",
+            "port": 8081
+        },
+
+        "discord": null
+    },
+
+    "users": {
+        "defaultHomeRoomId": null
+    }
+}

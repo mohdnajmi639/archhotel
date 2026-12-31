@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+import "Client/Room/RoomPositionData.proto";
+import "Client/Room/Actors/RoomActorIdentifierData.proto";
+
+message RoomActorWalkToData {
+    RoomActorIdentifierData actor = 1;
+    RoomPositionData from = 2;
+    RoomPositionData to = 3;
+    uint32 direction = 4;
+    optional bool jump = 5;
+}

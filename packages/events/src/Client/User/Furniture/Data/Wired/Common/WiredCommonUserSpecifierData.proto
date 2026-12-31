@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+message WiredCommonUserSpecifierData {
+    string match = 1;
+    string match_user = 2;
+}

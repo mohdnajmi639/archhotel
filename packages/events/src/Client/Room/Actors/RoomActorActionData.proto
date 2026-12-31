@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+import "Client/Room/Actors/RoomActorIdentifierData.proto";
+
+message RoomActorActionData {
+    RoomActorIdentifierData actor = 1;
+    repeated string actions_added = 2;
+    repeated string actions_removed = 3;
+    optional string posture = 4;
+}
